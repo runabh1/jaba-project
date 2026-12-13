@@ -3463,12 +3463,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // ─── Voice Input & Speech Output for AI Counsellor ────────────────────────────
+function pickBestVoice(isHindi) {
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (isHindi) {
+    return (
+      voices.find(v => v.lang === 'hi-IN' && /google|swara|hemant|kalpana/i.test(v.name)) ||
+      voices.find(v => v.lang.toLowerCase().startsWith('hi')) ||
+      null
+    );
+  }
+  return (
+    voices.find(v => v.lang === 'en-IN' && /google|neerja|prabhat|heera|ravi/i.test(v.name)) ||
+    voices.find(v => v.lang.toLowerCase() === 'en-in') ||
+    null
+  );
+}
+
 function speakReply(text) {
   if (!('speechSynthesis' in window) || !text) return;
   window.speechSynthesis.cancel();
+  const isHindi = /[\u0900-\u097F]/.test(text);
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = /[\u0900-\u097F]/.test(text) ? 'hi-IN' : 'en-IN';
-  utter.rate = 1.0;
+  utter.lang = isHindi ? 'hi-IN' : 'en-IN';
+  const voice = pickBestVoice(isHindi);
+  if (voice) utter.voice = voice;
+  utter.rate = 0.98;
   window.speechSynthesis.speak(utter);
 }
 
