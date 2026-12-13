@@ -1,0 +1,37 @@
+{
+  "name": "first-gen-navigator",
+  "version": "1.0.0",
+  "description": "Higher education advisory platform for first-generation Indian students — powered by Anakin web scraping.",
+  "type": "module",
+  "main": "scraper/proxy-server.js",
+  "scripts": {
+    "scrape": "node scraper/gemini-anakin-scraper.js",
+    "scrape:legacy": "node scraper/anakin-scraper.js",
+    "serve": "node scraper/proxy-server.js",
+    "dev": "node scraper/proxy-server.js",
+    "test": "echo No tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Priyakhikakoti/first-gen-navigator.git"
+  },
+  "keywords": [
+    "jee",
+    "nit",
+    "scholarship",
+    "first-generation",
+    "india"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anakin-io/sdk": "^0.1.0",
+    "@google/genai": "^2.32.0",
+    "@google/generative-ai": "^0.24.1",
+    "@supabase/supabase-js": "^2.117.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pg": "^8.23.1"
+  }
+}
