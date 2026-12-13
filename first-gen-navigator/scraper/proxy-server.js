@@ -1420,6 +1420,52 @@ app.post('/api/profile', (req, res) => {
   res.json(student);
 });
 
+function predictCollegesInNodeFallback(student) {
+  const pct = Number(student?.jeePercentile ?? 85.0);
+  const cat = String(student?.category || 'GEN').toUpperCase();
+  const branch = String(student?.preferredBranch || 'CSE').toUpperCase();
+  const entranceExam = String(student?.entranceExam || 'JEE_MAIN').toUpperCase();
+  const seatType = cat === 'OBC' || cat === 'OBC-NCL' ? 'OBC-NCL' : ['EWS', 'SC', 'ST'].includes(cat) ? cat : 'OPEN';
+  const scale = { 'OBC-NCL': 0.30, EWS: 0.15, SC: 0.12, ST: 0.05 }[seatType] || 1.0;
+  const crlRank = Math.max(1, Math.round(((100 - pct) / 100) * 1400000));
+  const effRank = Math.max(1, Math.round(crlRank * scale));
+
+  const csvPath = path.join(ROOT, '..', 'predictor-data', 'data', '2020-6.csv');
+  const DREAM = [], REALISTIC = [], SAFE = [];
+  if (fs.existsSync(csvPath)) {
+    const lines = fs.readFileSync(csvPath, 'utf8').split(/\r?\n/).slice(1);
+    const seen = new Set();
+    let idx = 1;
+    for (const line of lines) {
+      if (!line) continue;
+      const cols = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
+      if (cols.length < 7) continue;
+      const clean = s => String(s || '').replace(/^"|"$/g, '').trim();
+      const institute = clean(cols[0]), program = clean(cols[1]), quota = clean(cols[2]);
+      const rowSeat = clean(cols[3]), gender = clean(cols[4]);
+      const closingRank = parseInt(clean(cols[6]), 10);
+      if (!closingRank || gender !== 'Gender-Neutral' || rowSeat !== seatType) continue;
+      const isIit = institute.startsWith('Indian Institute of Technology');
+      if (entranceExam === 'JEE_ADVANCED' ? !isIit : (isIit && pct < 95)) continue;
+      if (!program.toLowerCase().includes(branch === 'CSE' ? 'computer science' : branch.toLowerCase())) continue;
+      const key = `${institute}|${program}|${quota}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const tier = effRank <= closingRank * 0.80 ? 'SAFE' : effRank <= closingRank * 1.15 ? 'REALISTIC' : effRank <= closingRank * 1.80 ? 'DREAM' : null;
+      if (!tier) continue;
+      const item = {
+        id: `JOSAA-${idx++}`, name: institute, type: institute.startsWith('National') ? 'NIT (Central Govt)' : 'IIIT / GFTI',
+        quota, branch: program, seatType: rowSeat, openingRank: Math.round(closingRank * 0.5), closingRank,
+        estimatedRank: effRank, tier, annualTuition: 125000, annualHostel: 65000
+      };
+      if (tier === 'SAFE' && SAFE.length < 20) SAFE.push(item);
+      else if (tier === 'REALISTIC' && REALISTIC.length < 20) REALISTIC.push(item);
+      else if (tier === 'DREAM' && DREAM.length < 20) DREAM.push(item);
+    }
+  }
+  return { engine: 'Node JoSAA Fallback', estimatedCrlRank: crlRank, effectiveCategoryRank: effRank, seatType, tiers: { DREAM, REALISTIC, SAFE } };
+}
+
 // Colleges predicted by the Java JoSAA Predictor (open-source seshaljain/josaa-scrape dataset).
 function predictCollegesWithJava(student) {
   const pct = String(Number(student?.jeePercentile ?? 85.0));
@@ -1432,13 +1478,17 @@ function predictCollegesWithJava(student) {
 
   const rootDir = path.join(ROOT, '..');
   const javaDir = path.join(rootDir, 'java-predictor');
-  const raw = execSync(
-    `java -cp "${javaDir}" CollegePredictor "${pct}" "${cat}" "${branch}" "${state}" "${budget}" "${entranceExam}" "${examScore}"`,
-    { cwd: rootDir, encoding: 'utf8', timeout: 15000 }
-  );
-  const parsed = JSON.parse(raw);
-  if (parsed.error) {
-    throw new Error(parsed.error);
+  let parsed;
+  try {
+    const raw = execSync(
+      `java -cp "${javaDir}" CollegePredictor "${pct}" "${cat}" "${branch}" "${state}" "${budget}" "${entranceExam}" "${examScore}"`,
+      { cwd: rootDir, encoding: 'utf8', timeout: 15000 }
+    );
+    parsed = JSON.parse(raw);
+    if (parsed.error) throw new Error(parsed.error);
+  } catch (javaErr) {
+    console.warn('Java predictor unavailable, using Node JoSAA fallback:', javaErr.message);
+    parsed = predictCollegesInNodeFallback(student);
   }
 
   const categoryScale = { 'OBC-NCL': 0.30, EWS: 0.15, SC: 0.12, ST: 0.05 };
