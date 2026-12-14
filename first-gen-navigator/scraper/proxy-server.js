@@ -1464,6 +1464,39 @@ function predictCollegesInNodeFallback(student) {
   const entranceExam = String(student?.entranceExam || 'JEE_MAIN').toUpperCase();
   const seatType = cat === 'OBC' || cat === 'OBC-NCL' ? 'OBC-NCL' : ['EWS', 'SC', 'ST'].includes(cat) ? cat : 'OPEN';
   const scale = { 'OBC-NCL': 0.30, EWS: 0.15, SC: 0.12, ST: 0.05 }[seatType] || 1.0;
+
+  if (entranceExam === 'NEET_UG' || entranceExam === 'CUET_UG') {
+    const rank = entranceExam === 'NEET_UG'
+      ? Number(student?.neetRank || student?.examScore || 25000)
+      : Math.max(1, Math.round((800 - Math.min(800, Number(student?.examScore || 650))) * 100));
+    const list = entranceExam === 'NEET_UG'
+      ? [
+          ['AIIMS New Delhi', 'Central Govt (AIIMS)', 'AI', 'MBBS', 55, 1600],
+          ['NEIGRIHMS, Shillong (Meghalaya)', 'Central Govt (Northeast)', 'AI', 'MBBS', 14500, 25000],
+          ['RIMS Imphal (Manipur)', 'Central Govt (Northeast)', 'AI', 'MBBS', 16000, 22000],
+          ['Gauhati Medical College & Hospital, Guwahati', 'State Govt (Northeast)', 'HS', 'MBBS', 19000, 28000],
+          ['Kasturba Medical College, Manipal', 'Deemed University', 'AI', 'MBBS', 42000, 1770000],
+          ['Hamdard Institute of Medical Sciences, Delhi', 'Deemed University', 'AI', 'MBBS', 48000, 1400000],
+          ['JSS Medical College, Mysuru', 'Deemed University', 'AI', 'MBBS', 95000, 1850000]
+        ]
+      : [
+          ['Hindu College, University of Delhi', 'Central University (DU)', 'AI', 'B.A. / B.Sc. / B.Com (Hons)', 4500, 28000],
+          ['Banaras Hindu University (BHU), Varanasi', 'Central University', 'AI', 'B.Sc. / B.A. / B.Com', 14000, 12000],
+          ['NEHU (North-Eastern Hill University), Shillong', 'Central University (Northeast)', 'AI', 'B.A. / B.Sc. / B.Tech', 35000, 12000],
+          ['Tezpur University, Assam', 'Central University (Northeast)', 'AI', 'Integrated M.Sc. / B.A.', 28000, 18000],
+          ['Assam University, Silchar', 'Central University (Northeast)', 'AI', 'B.A. / B.Sc. / B.Com', 42000, 14000]
+        ];
+    const DREAM = [], REALISTIC = [], SAFE = [];
+    list.forEach((r, idx) => {
+      const closing = r[4];
+      const tier = rank <= closing * 0.8 ? 'SAFE' : rank <= closing * 1.15 ? 'REALISTIC' : rank <= closing * 1.8 ? 'DREAM' : null;
+      if (!tier) return;
+      const item = { id: `EXAM-${idx + 1}`, name: r[0], type: r[1], quota: r[2], branch: r[3], seatType, openingRank: Math.round(closing * 0.5), closingRank: closing, estimatedRank: rank, tier, annualTuition: r[5], annualHostel: 45000 };
+      if (tier === 'SAFE') SAFE.push(item); else if (tier === 'REALISTIC') REALISTIC.push(item); else DREAM.push(item);
+    });
+    return { engine: `Node ${entranceExam} Predictor`, estimatedCrlRank: rank, effectiveCategoryRank: rank, seatType, tiers: { DREAM, REALISTIC, SAFE } };
+  }
+
   const crlRank = Math.max(1, Math.round(((100 - pct) / 100) * 1400000));
   const effRank = Math.max(1, Math.round(crlRank * scale));
 
