@@ -80,3 +80,27 @@ This document explains **every folder, every file, and every end-to-end data flo
 2. **Sign Up / Login**: `window.FGNAuth.signUp()` → `POST /api/auth/signup` → `neon-db.js` hashes password with `scrypt`, inserts into `fgn_users` in Neon PostgreSQL, returns HMAC JWT → stored in `localStorage`.
 3. **College Prediction**: User updates profile → `POST /api/profile` & `/api/db/profile` → `GET /api/colleges` → `proxy-server.js` runs `CollegePredictor.java` (or `predictCollegesInNodeFallback` on Render) → strictly filters by `entranceExam` (`JEE_MAIN`, `JEE_ADVANCED`, `NEET_UG`, `CUET_UG`) → renders `Dream / Realistic / Safe` cards + Counselling Toolkit.
 4. **Document Upload & PDF Report**: User uploads PDF/image → `pdf.js` / `Tesseract.js` extracts text → keyword classifier verifies or flags `Needs Review` → file saved in browser `IndexedDB`, status synced to Neon DB → **Print / Save PDF Report** generates a clean printable summary of profile, TFW status, top 10 choices, and ROI payback.
+
+
+---
+
+## 3. Feature-by-Feature Code Mapping (Exact Files & Functions)
+
+| Feature | Frontend (HTML / CSS / JS) | Backend (`proxy-server.js` / `neon-db.js`) | Java / Dataset |
+| :--- | :--- | :--- | :--- |
+| **1. Live Counselling Countdown** | `web/index.html` (`#counsellingCountdownBanner`, `#countdownText`) | — | — |
+| **2. 10-Second Rank Reality Check (No Login)** | `web/index.html` (`#rankRealityCheckSection`, `#quickRankInput`, `#quickCatSelect`, `#btnQuickCheck`)<br>`web/app.js` (`#btnQuickCheck` click handler) | `POST /api/quick-check` in `proxy-server.js` | `CollegePredictor.java` / `predictCollegesInNodeFallback()` |
+| **3. Hindi-First Voice Landing** | `web/index.html` (`#btnHindiVoiceHero`)<br>`web/app.js` (`SpeechRecognition` with `rec.lang = 'hi-IN'`) | — | — |
+| **4. Shareable Wrapped Card & CTA Hook** | `web/index.html` (`#shareableWrappedCard`, `#wrappedCardText`, `#btnCopyWrapped`, `#btnSecureFuture`)<br>`web/app.js` (`navigator.clipboard.writeText`, `#btnSecureFuture` reveals `#authGate`) | — | — |
+| **5. Neon DB Auth (Sign Up / Sign In)** | `web/index.html` (`#authGate`)<br>`web/supabase-client.js` (`window.FGNAuth`: `signUp`, `signIn`, `signOut`, `getAccessToken` via `localStorage`) | `POST /api/auth/signup`, `POST /api/auth/login`, `getNeonAuthUser()`<br>`neon-db.js`: `signUpUser()`, `signInUser()`, `signToken()`, `verifyToken()` (`scrypt` + HMAC-SHA256) | Neon table `fgn_users` |
+| **6. Multi-Exam College Predictor (JEE / NEET / CUET)** | `web/index.html` (`#collegeCardsGrid`, `#tabAll`, `#tabRealistic`, `#tabDream`, `#tabSafe`)<br>`web/app.js` (`loadColleges()`, `renderColleges()`) | `GET /api/colleges` → `predictCollegesWithJava()` (with `predictCollegesInNodeFallback()` for Render)<br>`GET /api/colleges/db` → `getCollegesByExam()` | `CollegePredictor.java` + `predictor-data/data/2020-6.csv` + Neon `colleges` table |
+| **7. Scholarships & True Net-Cost** | `web/app.js` (`loadScholarships()`, `renderScholarships()`, `formatINR()`) | `GET /api/scholarships`, `GET /api/affordability`, `getApplicableScholarship()`, `getAffordabilityTier()` | — |
+| **8. ROI & Placement Payback Estimator** | `web/app.js` (`estimateMedianPackage()`, `getRoiSummary()`) | — | — |
+| **9. Auto Choice-Filling Order & CSV Export** | `web/index.html` (`#choiceFillingList`, `#btnExportChoiceList`)<br>`web/app.js` (`getOrderedChoiceList()`, `renderCounsellingToolkit()`, `exportChoiceListCsv()`) | — | — |
+| **10. Freeze / Float / Slide Advisor** | `web/index.html` (`#roundStatusSelect`, `#roundAdvisorOutput`)<br>`web/app.js` (`updateRoundAdvisor()`) | — | — |
+| **11. Education Loan & TFW Planner** | `web/index.html` (`#loanTfwOutput`)<br>`web/app.js` (`renderCounsellingToolkit()` checks `annualIncome <= 800000`) | — | — |
+| **12. Cutoff Time Machine** | `web/index.html` (`#timeMachineYear`, `#timeMachineOutput`)<br>`web/app.js` (`updateTm()` adapts to `JEE_MAIN` / `NEET_UG` / `CUET_UG`) | — | — |
+| **13. Printable PDF Counselling Report** | `web/index.html` (`#btnPrintReport`)<br>`web/app.js` (`printCounsellingReport()` opens printable HTML window + `window.print()`) | — | — |
+| **14. Bilingual Gemini AI Counsellor (Text + Voice)** | `web/index.html` (`#btnToggleChat`, `#aiChatBox`, `#aiChatForm`, `#btnVoiceInput`)<br>`web/app.js` (`aiChatHistory`, `appendChatMessage()`, `speakReply()`, `pickBestVoice()` for `hi-IN`/`en-IN`, `SpeechRecognition`) | `POST /api/chat` using `@google/genai` (`gemini-3.5-flash-lite`) returning `{ reply, profileUpdates }` | — |
+| **15. Document Vault, OCR & PII Masking** | `web/app.js` (`DEFAULT_DOCUMENT_TEMPLATES`, `extractTextFromPDF()` via `pdf.js`, `Tesseract.js` OCR, keyword classifier, `FGN_DocStorage` in `IndexedDB`) | `GET/POST /api/documents`, `GET/POST /api/db/documents` (`neonUpsertDocument()`) | Neon table `student_documents` |
+| **16. Admission Progress & Deadlines** | `web/index.html` (`#progress-section`)<br>`web/app.js` (`loadDeadlines()`, `loadRoadmap()`) | `GET /api/deadlines`, `GET /api/roadmap`, `GET/POST /api/db/progress` (`neonUpdateProgress()`) | Neon table `admission_progress` |
