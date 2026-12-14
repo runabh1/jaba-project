@@ -2931,7 +2931,7 @@ function updateAuthUI(user) {
     if (progressSubtitle) progressSubtitle.textContent = 'Track your key milestones. Your progress is saved to your account.';
   } else {
     if (appShell) appShell.hidden = true;
-    if (authGate) authGate.hidden = false;
+    if (authGate) authGate.hidden = !window.__fgnAuthUnlocked;
     if (dot) dot.classList.remove('logged-in');
     if (statusText) statusText.textContent = 'Not signed in.';
     if (btnLogin) btnLogin.style.display = '';
