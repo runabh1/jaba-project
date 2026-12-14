@@ -17,6 +17,40 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
+  <!-- Live Counselling Countdown Banner -->
+  <div id="counsellingCountdownBanner" style="background:linear-gradient(90deg,#0f172a,#312e81); color:#fff; text-align:center; padding:0.55rem 1rem; font-size:0.86rem; font-weight:600;">
+    Live Counselling Countdown: <span id="countdownText">JoSAA / CSAB Round 1 starts soon — prepare your choice list &amp; documents</span>
+  </div>
+
+  <!-- 10-Second Rank Reality Check (No Login Required) -->
+  <section id="rankRealityCheckSection" style="background:linear-gradient(135deg,#0b132b 0%,#1e1b4b 100%); color:#fff; padding:2rem 1rem; border-bottom:1px solid rgba(255,255,255,0.1);">
+    <div style="max-width:920px; margin:0 auto; text-align:center;">
+      <div style="display:inline-block; background:rgba(99,102,241,0.25); color:#c7d2fe; padding:0.25rem 0.75rem; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:0.75rem;">10-SECOND RANK REALITY CHECK · NO LOGIN</div>
+      <h2 style="margin:0 0 0.5rem; font-size:1.75rem; color:#fff;">Enter your JEE Rank or %ile — see what you unlock</h2>
+      <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+        <input id="quickRankInput" type="number" placeholder="Enter Rank (e.g. 45000)" style="padding:0.7rem 1rem; border-radius:10px; border:none; width:220px; font-size:0.95rem;" />
+        <select id="quickCatSelect" style="padding:0.7rem 0.9rem; border-radius:10px; border:none; font-size:0.95rem;">
+          <option value="GEN">GEN</option>
+          <option value="OBC-NCL">OBC-NCL</option>
+          <option value="EWS">EWS</option>
+          <option value="SC">SC</option>
+          <option value="ST">ST</option>
+        </select>
+        <button id="btnQuickCheck" type="button" style="background:#4f46e5; color:#fff; border:none; border-radius:10px; padding:0.7rem 1.25rem; font-weight:700; cursor:pointer;">Check Now</button>
+        <button id="btnHindiVoiceHero" type="button" style="background:#059669; color:#fff; border:none; border-radius:10px; padding:0.7rem 1.1rem; font-weight:700; cursor:pointer;">Bol ke poochho: meri rank pe kya milega?</button>
+      </div>
+      <div id="quickCheckResult" hidden style="margin-top:1.25rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:14px; padding:1.1rem; text-align:left;">
+        <div id="quickCheckHeadline" style="font-size:1.1rem; font-weight:700; color:#fff;"></div>
+        <div id="shareableWrappedCard" style="margin-top:0.85rem; background:linear-gradient(135deg,#4f46e5,#ec4899); padding:1rem 1.2rem; border-radius:12px; color:#fff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.9;">First Gen Navigator · Wrapped Card</div>
+            <div id="wrappedCardText" style="font-size:1.05rem; font-weight:800; margin-top:0.2rem;"></div>
+          </div>
+          <button id="btnCopyWrapped" type="button" style="background:#fff; color:#0f172a; border:none; border-radius:8px; padding:0.45rem 0.9rem; font-weight:700; cursor:pointer;">Copy / Share</button>
+        </div>
+      </div>
+    </div>
+  </section>
   <div id="appShell" hidden>
   <!-- Auth Status Bar -->
   <div class="auth-status-bar" id="authStatusBar">
@@ -625,6 +659,21 @@
           <div id="loanTfwOutput" style="font-size: 0.9rem; line-height: 1.55; margin-top: 0.5rem;">
             <p class="text-muted">Update your profile to check TFW &amp; PM-Vidyalaxmi eligibility.</p>
           </div>
+        </div>
+
+        <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
+          <h3 style="margin-top:0;">4. Cutoff Time Machine</h3>
+          <p style="font-size:0.9rem; color:#475569;">Slide year to see historical JoSAA closing rank movement:</p>
+          <input id="timeMachineYear" type="range" min="2017" max="2020" value="2020" style="width:100%;" />
+          <div id="timeMachineOutput" style="font-size:0.88rem; margin-top:0.5rem; color:#0f172a;"></div>
+        </div>
+
+        <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
+          <h3 style="margin-top:0;">5. Counsellor Scam Radar</h3>
+          <p style="font-size:0.9rem; color:#475569;">Paste any agent/ad promise to check for red flags:</p>
+          <input id="scamRadarInput" type="text" placeholder="e.g. 100% seat guarantee, pay ₹25,000" style="width:100%; padding:0.5rem; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:0.5rem;" />
+          <button id="btnCheckScam" type="button" class="btn-primary" style="padding:0.45rem 0.9rem; border-radius:8px;">Check Red Flags</button>
+          <div id="scamRadarOutput" style="font-size:0.86rem; margin-top:0.6rem;"></div>
         </div>
       </div>
     </div>

@@ -1318,6 +1318,41 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
+// Public 10-second Rank Reality Check (no login required)
+app.post('/api/quick-check', (req, res) => {
+  try {
+    const { rank, percentile, category = 'GEN', branch = 'CSE' } = req.body || {};
+    const pct = percentile !== undefined && percentile !== ''
+      ? Number(percentile)
+      : rank
+        ? Math.max(1, Math.min(99.9, Number((100 - (Number(rank) / 1400000) * 100).toFixed(2))))
+        : 85.0;
+    const result = predictCollegesWithJava({
+      name: 'Guest',
+      jeePercentile: pct,
+      category,
+      preferredBranch: branch,
+      state: 'Delhi',
+      annualIncome: 300000,
+      annualBudget: 200000,
+      entranceExam: 'JEE_MAIN'
+    });
+    const safe = result.tiers?.SAFE || [];
+    const realistic = result.tiers?.REALISTIC || [];
+    const dream = result.tiers?.DREAM || [];
+    const unlocked = [...safe, ...realistic];
+    const best = unlocked[0] || dream[0] || null;
+    res.json({
+      percentile: pct,
+      totalUnlocked: unlocked.length,
+      bestMatch: best ? { name: best.name, branch: best.branch, tier: best.tier, closingRank: best.closingRank } : null,
+      sample: unlocked.slice(0, 5)
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Quick check failed.' });
+  }
+});
+
 // Live, profile-specific Anakin search trigger
 app.post('/api/scrape', async (req, res) => {
   try {
