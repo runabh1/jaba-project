@@ -3589,9 +3589,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateTm = () => {
     if (!tmSlider || !tmOut) return;
     const yr = Number(tmSlider.value);
+    const exam = state.student?.entranceExam || 'JEE_MAIN';
     const shift = (2020 - yr) * 1400;
-    const base = 28500 + shift;
-    tmOut.innerHTML = `<strong>Year ${yr}:</strong> Avg NIT CSE closing rank was ~<strong>${base.toLocaleString('en-IN')}</strong> (Seat Survival Odds: <strong>${yr === 2020 ? '68%' : yr === 2019 ? '74%' : '81%'}</strong>).`;
+    const base = (exam === 'NEET_UG' ? 18500 : exam === 'CUET_UG' ? 14000 : 28500) + shift;
+    const label = exam === 'NEET_UG' ? 'Avg Govt MBBS AIQ' : exam === 'CUET_UG' ? 'Avg Central Univ' : 'Avg NIT CSE';
+    tmOut.innerHTML = `<strong>Year ${yr}:</strong> ${label} closing rank was ~<strong>${base.toLocaleString('en-IN')}</strong> (Seat Survival Odds: <strong>${yr === 2020 ? '68%' : yr === 2019 ? '74%' : '81%'}</strong>).`;
   };
   tmSlider?.addEventListener('input', updateTm);
   updateTm();
@@ -3603,6 +3605,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnSecureFuture')?.addEventListener('click', () => {
     if (authGateEl) {
       authGateEl.hidden = false;
+      document.getElementById('tabSignUp')?.click();
       authGateEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   });
