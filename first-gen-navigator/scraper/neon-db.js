@@ -64,9 +64,75 @@ export async function initNeonDb() {
       updated_at TIMESTAMPTZ DEFAULT NOW(),
       PRIMARY KEY (user_id, step_id)
     );
+    CREATE TABLE IF NOT EXISTS colleges (
+      id SERIAL PRIMARY KEY,
+      exam TEXT NOT NULL,
+      name TEXT NOT NULL,
+      type TEXT NOT NULL,
+      quota TEXT DEFAULT 'AI',
+      branch TEXT DEFAULT 'CSE (B.Tech)',
+      closing_rank INTEGER NOT NULL,
+      annual_tuition INTEGER NOT NULL,
+      annual_hostel INTEGER DEFAULT 80000
+    );
   `);
+  await seedCollegesIfEmpty();
   console.log('[NeonDB] Connected to Neon PostgreSQL and verified schema.');
   return true;
+}
+
+const INITIAL_COLLEGES = [
+  ['JEE_MAIN', 'BITS Pilani (Pilani Campus)', 'Private (Deemed / BITSAT)', 'AI', 'CSE (B.Tech)', 12000, 540000],
+  ['JEE_MAIN', 'BITS Pilani (Goa Campus)', 'Private (Deemed / BITSAT)', 'AI', 'CSE (B.Tech)', 18000, 540000],
+  ['JEE_MAIN', 'DAIICT Gandhinagar', 'Private University (JEE Main)', 'AI', 'ICT / CSE', 20000, 240000],
+  ['JEE_MAIN', 'LNMIIT Jaipur', 'Private (Deemed / JEE Main)', 'AI', 'CSE (B.Tech)', 38000, 410000],
+  ['JEE_MAIN', 'Thapar Institute (TIET), Patiala', 'Private (Deemed / JEE Main)', 'AI', 'CSE (B.Tech)', 65000, 440000],
+  ['JEE_MAIN', 'RV College of Engineering (RVCE), Bengaluru', 'Private (COMEDK / KCET)', 'AI', 'CSE (B.Tech)', 28000, 260000],
+  ['JEE_MAIN', 'VIT Vellore', 'Private (Deemed / VITEEE)', 'AI', 'CSE (B.Tech)', 90000, 198000],
+  ['JEE_MAIN', 'Manipal Institute of Technology (MIT), Manipal', 'Private (Deemed / MET)', 'AI', 'CSE (B.Tech)', 85000, 390000],
+  ['JEE_MAIN', 'SRM Institute of Science & Technology, Kattankulathur', 'Private (Deemed / SRMJEEE)', 'AI', 'CSE (B.Tech)', 140000, 350000],
+  ['JEE_MAIN', 'Sikkim Manipal Institute of Technology (SMIT), Majitar', 'Private (Northeast / MET & JEE)', 'AI', 'CSE (B.Tech)', 320000, 295000],
+  ['JEE_MAIN', 'Assam Don Bosco University, Guwahati', 'Private University (Northeast)', 'AI', 'CSE (B.Tech)', 620000, 130000],
+  ['JEE_MAIN', 'Assam Engineering College (AEC), Guwahati', 'State Govt (Northeast / CEE & JEE)', 'HS', 'CSE (B.Tech)', 140000, 35000],
+  ['JEE_MAIN', 'NERIST, Nirjuli (Arunachal Pradesh)', 'Central Govt (Northeast / NEE & JEE)', 'AI', 'CSE (B.Tech)', 110000, 45000],
+  ['JEE_MAIN', 'Tezpur University (School of Engineering), Assam', 'Central University (Northeast / JEE)', 'AI', 'CSE (B.Tech)', 95000, 60000],
+  ['JEE_MAIN', 'Bennett University, Greater Noida', 'Private University (JEE / Direct)', 'AI', 'CSE (B.Tech)', 450000, 360000],
+  ['JEE_MAIN', 'Amity University, Noida', 'Private University (JEE / Direct)', 'AI', 'CSE (B.Tech)', 480000, 380000],
+  ['JEE_MAIN', 'Chandigarh University (CU), Mohali', 'Private University (CUCET / JEE)', 'AI', 'CSE (B.Tech)', 600000, 220000],
+  ['NEET_UG', 'AIIMS New Delhi', 'Central Govt (AIIMS)', 'AI', 'MBBS', 55, 1600],
+  ['NEET_UG', 'NEIGRIHMS, Shillong (Meghalaya)', 'Central Govt (Northeast)', 'AI', 'MBBS', 14500, 25000],
+  ['NEET_UG', 'RIMS Imphal (Manipur)', 'Central Govt (Northeast)', 'AI', 'MBBS', 16000, 22000],
+  ['NEET_UG', 'Gauhati Medical College & Hospital, Guwahati', 'State Govt (Northeast)', 'HS', 'MBBS', 19000, 28000],
+  ['NEET_UG', 'CMC Vellore', 'Private Minority (CMC)', 'AI', 'MBBS', 1500, 52000],
+  ['NEET_UG', 'Kasturba Medical College, Manipal', 'Deemed University', 'AI', 'MBBS', 42000, 1770000],
+  ['CUET_UG', 'Hindu College, University of Delhi', 'Central University (DU)', 'AI', 'B.A. / B.Sc. / B.Com (Hons)', 4500, 28000],
+  ['CUET_UG', 'Banaras Hindu University (BHU), Varanasi', 'Central University', 'AI', 'B.Sc. / B.A. / B.Com', 14000, 12000],
+  ['CUET_UG', 'NEHU (North-Eastern Hill University), Shillong', 'Central University (Northeast)', 'AI', 'B.A. / B.Sc. / B.Tech', 35000, 12000],
+  ['CUET_UG', 'Tezpur University, Assam', 'Central University (Northeast)', 'AI', 'Integrated M.Sc. / B.A.', 28000, 18000],
+  ['CUET_UG', 'Assam University, Silchar', 'Central University (Northeast)', 'AI', 'B.A. / B.Sc. / B.Com', 42000, 14000]
+];
+
+async function seedCollegesIfEmpty() {
+  if (!pool) return;
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS cnt FROM colleges');
+  if (rows[0]?.cnt > 0) return;
+  for (const c of INITIAL_COLLEGES) {
+    await pool.query(
+      'INSERT INTO colleges (exam, name, type, quota, branch, closing_rank, annual_tuition) VALUES ($1,$2,$3,$4,$5,$6,$7)',
+      c
+    );
+  }
+  console.log(`[NeonDB] Seeded ${INITIAL_COLLEGES.length} colleges into Neon PostgreSQL.`);
+}
+
+export async function getCollegesByExam(exam) {
+  if (!pool) {
+    return INITIAL_COLLEGES.filter(c => c[0] === exam).map((c, i) => ({
+      id: `NEON-${i + 1}`, exam: c[0], name: c[1], type: c[2], quota: c[3], branch: c[4], closing_rank: c[5], annual_tuition: c[6], annual_hostel: 80000
+    }));
+  }
+  const { rows } = await pool.query('SELECT * FROM colleges WHERE exam = $1 ORDER BY closing_rank ASC', [exam]);
+  return rows;
 }
 
 function hashPassword(password) {

@@ -33,7 +33,8 @@ import {
   getDocuments as neonGetDocuments,
   upsertDocument as neonUpsertDocument,
   getProgress as neonGetProgress,
-  updateProgress as neonUpdateProgress
+  updateProgress as neonUpdateProgress,
+  getCollegesByExam
 } from './neon-db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1580,6 +1581,16 @@ function predictCollegesWithJava(student) {
     }
   };
 }
+
+app.get('/api/colleges/db', async (req, res) => {
+  try {
+    const exam = String(req.query.exam || req.student?.entranceExam || 'JEE_MAIN').toUpperCase();
+    const rows = await getCollegesByExam(exam);
+    res.json({ exam, count: rows.length, colleges: rows });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
 app.get('/api/colleges', async (req, res) => {
   try {
