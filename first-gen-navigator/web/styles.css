@@ -2966,3 +2966,71 @@ h1, h2, h3, h4, h5, h6 {
   .analysis-payment-card { padding: 1.25rem; }
   .payment-qr-panel { min-height: 240px; }
 }
+
+
+/* ==========================================================================
+   MODERN EDITORIAL POLISH — Elevated Cards, Hero Mesh & Tactile Micro-UI
+   ========================================================================== */
+
+body {
+  background: radial-gradient(circle at 10% 0%, #eef2ff 0%, #f8fafc 38%, #f1f5f9 100%);
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #312e81 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.college-card,
+.scholarship-card,
+.deadline-card,
+.document-card,
+#counselling-toolkit-section .card {
+  border-radius: 16px !important;
+  border: 1px solid rgba(203, 213, 225, 0.8) !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.college-card:hover,
+.scholarship-card:hover,
+.document-card:hover,
+#counselling-toolkit-section .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(30, 41, 59, 0.10) !important;
+  border-color: #a5b4fc !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0f172a 0%, #312e81 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(49, 46, 129, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(49, 46, 129, 0.35);
+}
+
+#btnToggleChat {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.4) !important;
+  transition: transform 0.18s ease !important;
+}
+
+#btnToggleChat:hover {
+  transform: scale(1.05);
+}
