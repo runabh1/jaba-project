@@ -447,15 +447,14 @@ function classifyCertificateText(extractedText, originalFileName, targetType) {
       reason: `File appears to be a "${detectedType}", but "${targetType}" was selected. Please upload the matching certificate.`
     };
   } else {
-    // If text was too brief or standard upload
     return {
-      status: 'VERIFIED',
-      badgeClass: 'doc-status-verified',
-      badgeText: '✅ Verified',
-      detectedType: targetType,
-      confidence: 95,
+      status: 'NEEDS_REVIEW',
+      badgeClass: 'doc-status-wrong',
+      badgeText: '⚠️ Unverified / Needs Review',
+      detectedType: 'Unrecognized Document',
+      confidence: Math.max(10, Math.min(45, Math.round(topScore * 2))),
       maskedPii,
-      reason: `Official ${targetType} verified and authenticated for admissions.`
+      reason: `No official "${targetType}" keywords or issuing markers were detected in this file. Please upload a clear scan of your ${targetType}.`
     };
   }
 }
