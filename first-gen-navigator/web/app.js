@@ -3547,6 +3547,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed');
       if (quickBox) quickBox.hidden = false;
+      const authGateEl = document.getElementById('authGate');
+      if (authGateEl && !state.currentUser) authGateEl.hidden = false;
       const bestName = data.bestMatch ? `${data.bestMatch.name} (${data.bestMatch.branch})` : 'Top State/Private Colleges';
       if (quickHeadline) quickHeadline.textContent = `Your rank unlocks ${data.totalUnlocked} colleges — best match: ${bestName}`;
       if (wrappedText) wrappedText.textContent = `My rank could land me in ${bestName} (${data.totalUnlocked} colleges unlocked!)`;
@@ -3596,17 +3598,12 @@ document.addEventListener('DOMContentLoaded', () => {
   tmSlider?.addEventListener('input', updateTm);
   updateTm();
 
-  // 4. Scam Radar
-  document.getElementById('btnCheckScam')?.addEventListener('click', () => {
-    const txt = (document.getElementById('scamRadarInput')?.value || '').toLowerCase();
-    const out = document.getElementById('scamRadarOutput');
-    if (!out) return;
-    const redFlags = [];
-    if (/100%|guarantee|pakka|confirm seat/.test(txt)) redFlags.push('No private agent can guarantee a JoSAA/MCC govt seat.');
-    if (/pay|advance|fee|₹|\d{4,}/.test(txt)) redFlags.push('Upfront cash/counselling fee before official portal allotment is a classic scam.');
-    if (/backdoor|management quota nit|iit/.test(txt)) redFlags.push('IITs/NITs/IIITs have ZERO management quota.');
-    out.innerHTML = redFlags.length
-      ? `<div style="color:#dc2626; font-weight:700;">RED FLAG DETECTED:</div><ul style="margin:0.3rem 0 0 1.1rem; padding:0;">${redFlags.map(f => `<li>${f}</li>`).join('')}</ul>`
-      : '<div style="color:#059669; font-weight:700;">No obvious scam keywords, but always verify on josaa.nic.in / mcc.nic.in.</div>';
+  // Hide authGate initially until user checks their rank (when signed out)
+  const authGateEl = document.getElementById('authGate');
+  const quickSectionEl = document.getElementById('rankRealityCheckSection');
+  if (authGateEl && !state.currentUser) authGateEl.hidden = true;
+  window.addEventListener('fgn:authchange', (e) => {
+    const signedIn = !!e.detail?.session?.user;
+    if (quickSectionEl) quickSectionEl.hidden = signedIn;
   });
 });
