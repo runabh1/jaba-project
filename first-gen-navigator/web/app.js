@@ -1073,7 +1073,7 @@ async function autoVerifyAllDocuments() {
     };
     await FGN_DocStorage.save(record);
     try {
-      await fetch(`${API_BASE}/api/documents`, {
+      await apiFetch(`${API_BASE}/api/documents`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ documentType: item.documentType, fileName: item.fileName, status: 'Verified' })
