@@ -1,5 +1,10 @@
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import pg from 'pg';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const { Pool } = pg;
 
@@ -115,14 +120,42 @@ const INITIAL_COLLEGES = [
 async function seedCollegesIfEmpty() {
   if (!pool) return;
   const { rows } = await pool.query('SELECT COUNT(*)::int AS cnt FROM colleges');
-  if (rows[0]?.cnt > 0) return;
-  for (const c of INITIAL_COLLEGES) {
+  if (rows[0]?.cnt > 100) return;
+  await pool.query('TRUNCATE TABLE colleges RESTART IDENTITY');
+
+  const batch = [...INITIAL_COLLEGES];
+  const csvPath = path.join(__dirname, '..', '..', 'predictor-data', 'data', '2020-6.csv');
+  if (fs.existsSync(csvPath)) {
+    const lines = fs.readFileSync(csvPath, 'utf8').split(/\r?\n/).slice(1);
+    for (const line of lines) {
+      if (!line) continue;
+      const cols = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
+      if (cols.length < 7) continue;
+      const clean = s => String(s || '').replace(/^"|"$/g, '').trim();
+      const institute = clean(cols[0]), program = clean(cols[1]), quota = clean(cols[2]);
+      const gender = clean(cols[4]);
+      const closingRank = parseInt(clean(cols[6]), 10);
+      if (!closingRank || gender !== 'Gender-Neutral') continue;
+      const exam = institute.startsWith('Indian Institute of Technology') ? 'JEE_ADVANCED' : 'JEE_MAIN';
+      const type = institute.startsWith('National') ? 'NIT (Central Govt)' : institute.startsWith('Indian Institute of Technology') ? 'IIT (Central Govt)' : 'IIIT / GFTI';
+      batch.push([exam, institute, type, quota, program, closingRank, 125000]);
+    }
+  }
+
+  for (let i = 0; i < batch.length; i += 250) {
+    const chunk = batch.slice(i, i + 250);
+    const values = [];
+    const placeholders = chunk.map((c, idx) => {
+      const base = idx * 7;
+      values.push(...c);
+      return `($${base + 1},$${base + 2},$${base + 3},$${base + 4},$${base + 5},$${base + 6},$${base + 7})`;
+    }).join(',');
     await pool.query(
-      'INSERT INTO colleges (exam, name, type, quota, branch, closing_rank, annual_tuition) VALUES ($1,$2,$3,$4,$5,$6,$7)',
-      c
+      `INSERT INTO colleges (exam, name, type, quota, branch, closing_rank, annual_tuition) VALUES ${placeholders}`,
+      values
     );
   }
-  console.log(`[NeonDB] Seeded ${INITIAL_COLLEGES.length} colleges into Neon PostgreSQL.`);
+  console.log(`[NeonDB] Seeded ${batch.length} college cutoff rows into Neon PostgreSQL.`);
 }
 
 export async function getCollegesByExam(exam) {
