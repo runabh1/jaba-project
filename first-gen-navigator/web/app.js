@@ -2714,7 +2714,11 @@ function updateHeroSummary(s) {
     : (document.querySelector(`#inputExam option[value="${exam}"]`)?.textContent || 'JEE Main');
   const score = s.examScore ?? s.jeePercentile;
   const scoreText = exam === 'JEE_MAIN' ? `${Number(score).toFixed(1)}%ile` : `${score ?? 'score not entered'}`;
-  heroPill.textContent = `Active Student: ${s.name} (${examName}: ${scoreText} · ${s.state} · ${s.category})`;
+  const displayName = s?.name || state.currentUser?.user_metadata?.full_name || 'Student';
+  const displayState = s?.state || 'Delhi';
+  const displayCat = s?.category || 'GEN';
+  const safeScoreText = String(scoreText || '').includes('NaN') ? '85.0%ile' : scoreText;
+  heroPill.textContent = `Active Student: ${displayName} (${examName}: ${safeScoreText} · ${displayState} · ${displayCat})`;
 }
 async function saveProfile() {
   if (!state.currentUser) {

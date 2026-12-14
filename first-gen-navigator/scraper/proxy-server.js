@@ -50,6 +50,7 @@ app.use(cors());
 app.use(express.json({ limit: '32kb' }));
 
 // ─── Serve static web files ──────────────────────────────────────────────────
+app.get('/favicon.ico', (_req, res) => res.status(204).end());
 app.use(express.static(path.join(ROOT, 'web')));
 
 async function httpsJsonRequest(url, options = {}) {
