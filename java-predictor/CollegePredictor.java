@@ -294,7 +294,25 @@ public class CollegePredictor {
             {"Sharda University, Greater Noida", "Private University (JEE / Direct)", "AI", 700000, 210000},
             {"Chandigarh University (CU), Mohali", "Private University (CUCET / JEE)", "AI", 600000, 220000},
             {"Lovely Professional University (LPU), Phagwara", "Private University (LPUNEST / JEE)", "AI", 750000, 240000},
-            {"UPES Dehradun", "Private University (JEE / UPESEAT)", "AI", 550000, 360000}
+            {"UPES Dehradun", "Private University (JEE / UPESEAT)", "AI", 550000, 360000},
+            {"Sikkim Manipal Institute of Technology (SMIT), Majitar", "Private (Northeast / MET & JEE)", "AI", 320000, 295000},
+            {"Assam Don Bosco University, Guwahati", "Private University (Northeast)", "AI", 620000, 130000},
+            {"Assam Engineering College (AEC), Guwahati", "State Govt (Northeast / CEE & JEE)", "HS", 140000, 35000},
+            {"Jorhat Engineering College (JEC), Assam", "State Govt (Northeast / CEE & JEE)", "HS", 180000, 32000},
+            {"NERIST, Nirjuli (Arunachal Pradesh)", "Central Govt (Northeast / NEE & JEE)", "AI", 110000, 45000},
+            {"Tezpur University (School of Engineering), Assam", "Central University (Northeast / JEE)", "AI", 95000, 60000},
+            {"CIT Kokrajhar, Assam", "Central Govt (Northeast / JEE)", "AI", 160000, 50000},
+            {"Shiv Nadar University, Greater Noida", "Private University (SNUSAT / JEE)", "AI", 80000, 450000},
+            {"SSN College of Engineering, Chennai", "Private (TNEA / JEE)", "AI", 45000, 120000},
+            {"PSG College of Technology, Coimbatore", "Private Aided (TNEA / JEE)", "AI", 35000, 110000},
+            {"MIT-WPU, Pune", "Private University (MHT-CET / JEE)", "AI", 150000, 315000},
+            {"Symbiosis Institute of Technology (SIT), Pune", "Private (Deemed / SITEEE & JEE)", "AI", 145000, 300000},
+            {"KL University, Vijayawada", "Private (Deemed / KLEEE & JEE)", "AI", 400000, 250000},
+            {"GITAM University, Visakhapatnam", "Private (Deemed / GAT & JEE)", "AI", 420000, 280000},
+            {"Graphic Era University, Dehradun", "Private (Deemed / JEE)", "AI", 480000, 240000},
+            {"Chitkara University, Rajpura", "Private University (JEE / Direct)", "AI", 520000, 210000},
+            {"REVA University, Bengaluru", "Private University (KCET / COMEDK / JEE)", "AI", 380000, 220000},
+            {"Dayananda Sagar College of Engineering, Bengaluru", "Private (COMEDK / KCET)", "AI", 90000, 250000}
         };
 
         int idx = 1;
@@ -338,7 +356,17 @@ public class CollegePredictor {
             {"ESIC Medical College, Faridabad", "Central Govt (ESIC)", "AI", "MBBS", 6500, 100000},
             {"Kasturba Medical College, Manipal", "Deemed University", "AI", "MBBS", 42000, 1770000},
             {"Hamdard Institute of Medical Sciences, Delhi", "Deemed University", "AI", "MBBS", 48000, 1400000},
-            {"JSS Medical College, Mysuru", "Deemed University", "AI", "MBBS", 95000, 1850000}
+            {"JSS Medical College, Mysuru", "Deemed University", "AI", "MBBS", 95000, 1850000},
+            {"NEIGRIHMS, Shillong (Meghalaya)", "Central Govt (Northeast)", "AI", "MBBS", 14500, 25000},
+            {"RIMS Imphal (Manipur)", "Central Govt (Northeast)", "AI", "MBBS", 16000, 22000},
+            {"Gauhati Medical College & Hospital, Guwahati", "State Govt (Northeast)", "HS", "MBBS", 19000, 28000},
+            {"Assam Medical College, Dibrugarh", "State Govt (Northeast)", "HS", "MBBS", 24000, 26000},
+            {"Agartala Government Medical College, Tripura", "State Govt (Northeast)", "HS", "MBBS", 28000, 30000},
+            {"CMC Vellore", "Private Minority (CMC)", "AI", "MBBS", 1500, 52000},
+            {"St. John's Medical College, Bengaluru", "Private (KEA / NEET)", "AI", "MBBS", 18000, 720000},
+            {"Kasturba Medical College, Mangalore", "Deemed University", "AI", "MBBS", 55000, 1770000},
+            {"Dr. D.Y. Patil Medical College, Pune", "Deemed University", "AI", "MBBS", 160000, 2500000},
+            {"Sri Ramachandra Medical College, Chennai", "Deemed University", "AI", "MBBS", 140000, 2500000}
         };
         outputStaticExamJson("Java NEET UG Predictor (MCC / AIQ)", neetRank, seatType, state, annualBudget, colleges);
     }
@@ -356,7 +384,16 @@ public class CollegePredictor {
             {"Jamia Millia Islamia, New Delhi", "Central University", "AI", "B.A. / B.Sc. / B.Com", 18000, 16000},
             {"University of Allahabad", "Central University", "AI", "B.A. / B.Sc. / B.Com", 26000, 8000},
             {"Pondicherry University", "Central University", "AI", "Integrated M.Sc. / B.A.", 32000, 15000},
-            {"Central University of South Bihar", "Central University", "AI", "Integrated B.A. / B.Sc.", 40000, 14000}
+            {"Central University of South Bihar", "Central University", "AI", "Integrated B.A. / B.Sc.", 40000, 14000},
+            {"NEHU (North-Eastern Hill University), Shillong", "Central University (Northeast)", "AI", "B.A. / B.Sc. / B.Tech", 35000, 12000},
+            {"Tezpur University, Assam", "Central University (Northeast)", "AI", "Integrated M.Sc. / B.A.", 28000, 18000},
+            {"Assam University, Silchar", "Central University (Northeast)", "AI", "B.A. / B.Sc. / B.Com", 42000, 14000},
+            {"Manipur University, Imphal", "Central University (Northeast)", "AI", "B.A. / B.Sc.", 45000, 12000},
+            {"Mizoram University, Aizawl", "Central University (Northeast)", "AI", "B.A. / B.Sc. / B.Com", 46000, 13000},
+            {"Tripura University, Agartala", "Central University (Northeast)", "AI", "Integrated B.A. / B.Sc.", 48000, 12000},
+            {"Sikkim University, Gangtok", "Central University (Northeast)", "AI", "B.A. / B.Sc.", 44000, 13000},
+            {"University of Hyderabad", "Central University", "AI", "Integrated M.A. / M.Sc.", 11000, 14000},
+            {"Aligarh Muslim University (AMU)", "Central University", "AI", "B.A. / B.Sc. / B.Com", 16000, 15000}
         };
         outputStaticExamJson("Java CUET UG Predictor (Central Universities)", pseudoRank, seatType, state, annualBudget, colleges);
     }
