@@ -3547,8 +3547,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed');
       if (quickBox) quickBox.hidden = false;
-      const authGateEl = document.getElementById('authGate');
-      if (authGateEl && !state.currentUser) authGateEl.hidden = false;
       const bestName = data.bestMatch ? `${data.bestMatch.name} (${data.bestMatch.branch})` : 'Top State/Private Colleges';
       if (quickHeadline) quickHeadline.textContent = `Your rank unlocks ${data.totalUnlocked} colleges — best match: ${bestName}`;
       if (wrappedText) wrappedText.textContent = `My rank could land me in ${bestName} (${data.totalUnlocked} colleges unlocked!)`;
@@ -3598,10 +3596,16 @@ document.addEventListener('DOMContentLoaded', () => {
   tmSlider?.addEventListener('input', updateTm);
   updateTm();
 
-  // Hide authGate initially until user checks their rank (when signed out)
+  // Hide authGate initially until user clicks "Secure Your Future"
   const authGateEl = document.getElementById('authGate');
   const quickSectionEl = document.getElementById('rankRealityCheckSection');
   if (authGateEl && !state.currentUser) authGateEl.hidden = true;
+  document.getElementById('btnSecureFuture')?.addEventListener('click', () => {
+    if (authGateEl) {
+      authGateEl.hidden = false;
+      authGateEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
   window.addEventListener('fgn:authchange', (e) => {
     const signedIn = !!e.detail?.session?.user;
     if (quickSectionEl) quickSectionEl.hidden = signedIn;
