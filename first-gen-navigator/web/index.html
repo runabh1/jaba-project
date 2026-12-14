@@ -1,865 +1,918 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>First Gen Navigator — Higher Education Advisory for First-Generation Students</title>
-  <meta name="description" content="Official academic guidance platform: college cutoffs, state quota matching, scholarship eligibility, and document management for first-generation Indian students." />
-  
+  <meta name="description"
+    content="Official academic guidance platform: college cutoffs, state quota matching, scholarship eligibility, and document management for first-generation Indian students." />
+
   <!-- Modern Typography: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="ui-refresh.css" />
   <!-- OCR & PDF Processing Engines for Document Verification -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
+
 <body>
   <!-- Live Counselling Countdown Banner -->
-  <div id="counsellingCountdownBanner" style="background:linear-gradient(90deg,#0f172a,#312e81); color:#fff; text-align:center; padding:0.55rem 1rem; font-size:0.86rem; font-weight:600;">
-    Live Counselling Countdown: <span id="countdownText">JoSAA / CSAB Round 1 starts soon — prepare your choice list &amp; documents</span>
+  <div id="counsellingCountdownBanner" class="countdown-banner">
+    <span class="countdown-dot"></span>
+    <span>Live Counselling Countdown: <strong id="countdownText">JoSAA / CSAB Round 1 starts soon — prepare your choice
+        list &amp; documents</strong></span>
   </div>
 
   <!-- 10-Second Rank Reality Check (No Login Required) -->
-  <section id="rankRealityCheckSection" style="background:linear-gradient(135deg,#0b132b 0%,#1e1b4b 100%); color:#fff; padding:3rem 1rem; min-height:calc(100vh - 42px); display:flex; align-items:center; justify-content:center;">
-    <div style="max-width:920px; margin:0 auto; text-align:center;">
-      <div style="display:inline-block; background:rgba(99,102,241,0.25); color:#c7d2fe; padding:0.25rem 0.75rem; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:0.75rem;">10-SECOND RANK REALITY CHECK · NO LOGIN</div>
-      <h2 style="margin:0 0 0.5rem; font-size:1.75rem; color:#fff;">Enter your JEE Rank or %ile — see what you unlock</h2>
-      <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
-        <input id="quickRankInput" type="number" placeholder="Enter Rank (e.g. 45000)" style="padding:0.7rem 1rem; border-radius:10px; border:none; width:220px; font-size:0.95rem;" />
-        <select id="quickCatSelect" style="padding:0.7rem 0.9rem; border-radius:10px; border:none; font-size:0.95rem;">
+  <section id="rankRealityCheckSection" class="reality-check-hero">
+    <div class="reality-check-inner">
+      <div class="reality-check-badge">10-SECOND RANK REALITY CHECK · NO LOGIN</div>
+      <h2 class="reality-check-title">Enter your JEE Rank or %ile — see what you unlock</h2>
+      <p class="reality-check-sub">Instant, unbiased college &amp; cutoff clarity before you sign up.</p>
+      <div class="reality-check-controls">
+        <input id="quickRankInput" type="number" class="reality-pill-input" placeholder="Enter Rank (e.g. 45000)" />
+        <select id="quickCatSelect" class="reality-pill-select">
           <option value="GEN">GEN</option>
           <option value="OBC-NCL">OBC-NCL</option>
           <option value="EWS">EWS</option>
           <option value="SC">SC</option>
           <option value="ST">ST</option>
         </select>
-        <button id="btnQuickCheck" type="button" style="background:#4f46e5; color:#fff; border:none; border-radius:10px; padding:0.7rem 1.25rem; font-weight:700; cursor:pointer;">Check Now</button>
-        <button id="btnHindiVoiceHero" type="button" style="background:#059669; color:#fff; border:none; border-radius:10px; padding:0.7rem 1.1rem; font-weight:700; cursor:pointer;">Bol ke poochho: meri rank pe kya milega?</button>
+        <button id="btnQuickCheck" type="button" class="btn-reality-primary">Check Now</button>
+        <button id="btnHindiVoiceHero" type="button" class="btn-reality-voice">Bol ke poochho: meri rank pe kya
+          milega?</button>
       </div>
-      <div id="quickCheckResult" hidden style="margin-top:1.25rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:14px; padding:1.1rem; text-align:left;">
-        <div id="quickCheckHeadline" style="font-size:1.1rem; font-weight:700; color:#fff;"></div>
-        <div id="shareableWrappedCard" style="margin-top:0.85rem; background:linear-gradient(135deg,#4f46e5,#ec4899); padding:1rem 1.2rem; border-radius:12px; color:#fff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+      <div id="quickCheckResult" hidden class="reality-result-card">
+        <div id="quickCheckHeadline" class="reality-result-headline"></div>
+        <div id="shareableWrappedCard" class="reality-wrapped-card">
           <div>
-            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.9;">First Gen Navigator · Wrapped Card</div>
-            <div id="wrappedCardText" style="font-size:1.05rem; font-weight:800; margin-top:0.2rem;"></div>
+            <div class="reality-wrapped-label">First Gen Navigator · Wrapped Card</div>
+            <div id="wrappedCardText" class="reality-wrapped-text"></div>
           </div>
-          <button id="btnCopyWrapped" type="button" style="background:#fff; color:#0f172a; border:none; border-radius:8px; padding:0.45rem 0.9rem; font-weight:700; cursor:pointer;">Copy / Share</button>
+          <button id="btnCopyWrapped" type="button" class="btn-wrapped-copy">Copy / Share</button>
         </div>
-        <div style="text-align:center; margin-top:1.25rem;">
-          <button id="btnSecureFuture" type="button" style="background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; border-radius:999px; padding:0.85rem 1.8rem; font-size:1rem; font-weight:800; cursor:pointer; box-shadow:0 0 24px rgba(16,185,129,0.55); transition:transform 0.2s ease;">Secure Your Future with One Single Click &rarr;</button>
+        <div class="reality-cta-wrap">
+          <button id="btnSecureFuture" type="button" class="btn-secure-future">Secure Your Future with One Single Click
+            &rarr;</button>
         </div>
       </div>
     </div>
   </section>
   <div id="appShell" hidden>
-  <!-- Auth Status Bar -->
-  <div class="auth-status-bar" id="authStatusBar">
-    <div class="container auth-bar-inner">
-      <div class="auth-bar-left">
-        <span class="auth-indicator" id="authIndicatorDot"></span>
-        <span id="authStatusText">Checking sign-in status...</span>
-      </div>
-      <div class="auth-bar-right">
-        <button class="auth-btn-outline" id="btnOpenLogin">Sign In</button>
-        <button class="auth-btn-primary" id="btnOpenSignup">Create Account</button>
-        <button class="auth-btn-signout" id="btnSignOut" style="display:none;">Sign Out</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Top Global Announcement & Trust Bar -->
-  <div class="top-announcement">
-    <div class="container announcement-inner">
-      <span class="announcement-badge">Advisory Notice</span>
-      <span class="announcement-text" id="t-announcement">Institutional guidance for first-generation students navigating JoSAA, CSAB, state domicile quotas, and scholarships.</span>
-      <div class="lang-selector-wrap">
-        <label for="langSelect" class="lang-label">Language:</label>
-        <select id="langSelect" class="lang-dropdown">
-          <option value="en" selected>English</option>
-          <option value="hi">हिन्दी (Hindi)</option>
-          <option value="bn">বাংলা (Bengali)</option>
-          <option value="as">অসমীয়া (Assamese)</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <!-- Primary Header -->
-  <header class="site-header">
-    <div class="container header-content">
-      <div class="brand">
-        <div class="brand-symbol">FGN</div>
-        <div class="brand-text">
-          <span class="brand-title">FIRST GEN NAVIGATOR</span>
-          <span class="brand-sub" id="t-tagline">Your path to college, simplified.</span>
+    <!-- Auth Status Bar -->
+    <div class="auth-status-bar" id="authStatusBar">
+      <div class="container auth-bar-inner">
+        <div class="auth-bar-left">
+          <span class="auth-indicator" id="authIndicatorDot"></span>
+          <span id="authStatusText">Checking sign-in status...</span>
         </div>
-      </div>
-      <nav class="main-nav">
-        <a href="#profile-section" class="nav-link" id="nav-profile">Profile</a>
-        <a href="#colleges-section" class="nav-link" id="nav-colleges" data-analysis-required hidden>Colleges</a>
-        <a href="#scholarships-section" class="nav-link" id="nav-scholarships" data-analysis-required hidden>Scholarships</a>
-        <a href="#calculator-section" class="nav-link" id="nav-calculator" data-analysis-required hidden>Affordability</a>
-        <a href="#documents-section" class="nav-link" id="nav-documents" data-analysis-required hidden>Documents</a>
-        <a href="#readiness-section" class="nav-link" id="nav-readiness" data-analysis-required hidden>Readiness</a>
-        <a href="#deadlines-section" class="nav-link" id="nav-deadlines" data-analysis-required hidden>Deadlines</a>
-      </nav>
-      <div class="header-cta" id="headerCta" data-analysis-required hidden>
-        <button id="btnQuickRecalc" class="btn-secondary-sm" type="button">Refresh Matches</button>
-        <button id="btnOpenCompareHeader" class="btn-primary-sm" type="button">
-          <span>⚖️ Compare</span>
-          <span class="compare-badge-count" id="compareHeaderCount">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Banner -->
-  <section class="hero-section">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-main">
-          <div class="hero-pill" id="heroPill">
-            <span class="pulse-dot"></span> <span id="heroPillText">Active Student: Asha Kumar (Jharkhand)</span>
-          </div>
-          <h1 class="hero-heading" id="t-heroHeading">Turn scattered college cutoffs and fee structures into one clear, affordable path.</h1>
-          <p class="hero-subtext" id="t-subtagline">
-            We calculate the real out-of-pocket cost of education (Tuition + Hostel − Scholarship), identify safe versus dream institutions, and guide you through quota verifications.
-          </p>
-          <div class="hero-quick-presets">
-            <span class="preset-label">Sample Student Profiles:</span>
-            <button class="preset-chip active" id="btnPresetAsha">Asha Kumar (Jharkhand, 92%ile, OBC)</button>
-            <button class="preset-chip" id="btnPresetAssam">Priyakhi Kakoti (Assam, 89%ile, OBC)</button>
-            <button class="preset-chip" id="btnPresetRahul">Rahul Verma (UP, 97%ile, GEN)</button>
-            <button class="preset-chip" id="btnPresetPriya">Priya Soren (Jharkhand, 78%ile, ST)</button>
-          </div>
-        </div>
-        <div class="hero-stats-card" data-analysis-required hidden>
-          <div class="stat-item">
-            <div class="stat-number" id="statCollegesCount">10</div>
-            <div class="stat-title">Target Colleges</div>
-            <div class="stat-desc">Classified into Dream, Realistic, and Safe tiers</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number stat-green" id="statScholarshipMax">₹50,000</div>
-            <div class="stat-title">Top Eligible Grant</div>
-            <div class="stat-desc" id="statScholarshipName">e-Kalyan Post-Matric OBC</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" id="statDocsReady">5 / 7</div>
-            <div class="stat-title">Document Verification</div>
-            <div class="stat-desc" id="statDocsStatus">2 critical documents pending</div>
-          </div>
+        <div class="auth-bar-right">
+          <button class="auth-btn-outline" id="btnOpenLogin">Sign In</button>
+          <button class="auth-btn-primary" id="btnOpenSignup">Create Account</button>
+          <button class="auth-btn-signout" id="btnSignOut" style="display:none;">Sign Out</button>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Section 1: Student Profile -->
-  <section id="profile-section" class="section-wrapper bg-white">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">Step 1</div>
-        <h2 class="section-title">Student Profile & Academic Context</h2>
-        <p class="section-subtitle">Your score, state domicile, reservation category, and budget directly determine quota benefits and fee remission eligibility.</p>
-      </div>
-
-      <form id="profileForm" class="profile-card">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="inputName">Full Name</label>
-            <input type="text" id="inputName" required placeholder="e.g. Asha Kumar" />
-          </div>
-
-          <div class="form-group">
-            <label for="inputExam">Entrance Exam</label>
-            <select id="inputExam" required>
-              <option value="JEE_MAIN">JEE Main</option>
-              <option value="JEE_ADVANCED">JEE Advanced</option>
-              <option value="NEET_UG">NEET UG</option>
-              <option value="CUET_UG">CUET UG</option>
-              <option value="CLAT">CLAT</option>
-              <option value="AILET">AILET</option>
-              <option value="BITSAT">BITSAT</option>
-              <option value="VITEEE">VITEEE</option>
-              <option value="MHT_CET">MHT CET</option>
-              <option value="KCET">KCET</option>
-              <option value="WBJEE">WBJEE</option>
-              <option value="KEAM">KEAM</option>
-              <option value="COMEDK">COMEDK UGET</option>
-              <option value="AP_EAPCET">AP EAPCET</option>
-              <option value="TS_EAPCET">TS EAPCET</option>
-              <option value="GUJCET">GUJCET</option>
-              <option value="OJEE">OJEE</option>
-              <option value="ASSAM_CEE">Assam CEE</option>
-              <option value="MET">Manipal MET</option>
-              <option value="SRMJEEE">SRMJEEE</option>
-              <option value="KIITEE">KIITEE</option>
-              <option value="NATA">NATA</option>
-              <option value="NIFT">NIFT Entrance</option>
-              <option value="UCEED">UCEED</option>
-              <option value="IPMAT">IPMAT</option>
-              <option value="NDA">NDA</option>
-              <option value="GATE">GATE</option>
-              <option value="OTHER">Other exam</option>
-            </select>
-          </div>
-          <div class="form-group" id="otherExamGroup" hidden>
-            <label for="inputOtherExam">Exam name</label>
-            <input type="text" id="inputOtherExam" maxlength="80" placeholder="Enter exam name" />
-          </div>
-          <div class="form-group">
-            <label for="inputStudyArea">Course area</label>
-            <select id="inputStudyArea" required>
-              <option value="engineering">Engineering & technology</option>
-              <option value="medical">Medical, dental & allied health</option>
-              <option value="university undergraduate">University undergraduate courses</option>
-              <option value="law">Law</option>
-              <option value="architecture">Architecture</option>
-              <option value="design">Design & fashion</option>
-              <option value="management">Management</option>
-              <option value="defence">Defence</option>
-              <option value="postgraduate">Postgraduate programs</option>
-              <option value="other">Other courses</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="inputPercentile" id="examScoreLabel">JEE Main Percentile (0–100)</label>
-            <div class="input-with-display">
-              <input type="number" id="inputPercentile" min="0" max="100" step="0.1" required />
-              <span class="input-suffix" id="examScoreSuffix">%ile</span>
-            </div>
-            <small class="field-hint" id="examScoreHint">Enter your JEE Main percentile.</small>
-          </div>
-          <div class="form-group" id="neetRankGroup" hidden>
-            <label for="inputNeetRank">NEET All India Rank (AIR)</label>
-            <input type="number" id="inputNeetRank" min="1" step="1" placeholder="Optional, from your NEET scorecard" />
-            <small class="field-hint">AIR will be used with course, quota, and category once a verified MCC cutoff dataset is connected. Marks alone are not a reliable rank conversion.</small>
-          </div>
-          <div class="form-group">
-            <label for="inputCategory">Reservation Category</label>
-            <select id="inputCategory" required>
-              <option value="GEN">General (Open)</option>
-              <option value="OBC-NCL">OBC-NCL (Non-Creamy Layer)</option>
-              <option value="EWS">Economically Weaker Section (EWS)</option>
-              <option value="SC">Scheduled Caste (SC)</option>
-              <option value="ST">Scheduled Tribe (ST)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="inputState">Home State (Domicile)</label>
-            <select id="inputState" required>
-              <option value="Jharkhand">Jharkhand</option>
-              <option value="Bihar">Bihar</option>
-              <option value="Uttar Pradesh">Uttar Pradesh</option>
-              <option value="West Bengal">West Bengal</option>
-              <option value="Assam">Assam</option>
-              <option value="Delhi">Delhi</option>
-              <option value="Maharashtra">Maharashtra</option>
-            </select>
-          </div>
-
-          <div class="form-group" id="preferredBranchGroup">
-            <label for="inputBranch">Preferred Engineering Branch</label>
-            <select id="inputBranch" required>
-              <option value="CSE">Computer Science & Engineering (CSE)</option>
-              <option value="IT">Information Technology (IT)</option>
-              <option value="ECE">Electronics & Communication (ECE)</option>
-              <option value="ME">Mechanical Engineering (ME)</option>
-              <option value="EE">Electrical Engineering (EE)</option>
-              <option value="CE">Civil Engineering (CE)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="inputIncome">Annual Family Income (₹)</label>
-            <input type="number" id="inputIncome" step="10000" min="0" required />
-            <small class="field-hint" id="incomeHint">Required for TFW fee waiver and post-matric government scholarships</small>
-          </div>
-
-          <div class="form-group">
-            <label for="inputBudget">Maximum Annual Education Budget (₹)</label>
-            <input type="number" id="inputBudget" step="10000" min="0" required />
-            <small class="field-hint">Include both academic tuition and hostel/mess expenses</small>
-          </div>
-        </div>
-
-        <div class="profile-actions">
-          <button type="submit" id="btnSaveProfile" class="btn-primary">
-            Update Profile & Recalculate
-          </button>
-          <span class="save-status" id="profileSaveStatus"></span>
-        </div>
-      </form>
-
-      <!-- Application Error & Inconsistency Checker -->
-      <div class="error-checker-wrapper" id="appErrorCheckerSection">
-        <div class="error-checker-card" id="appErrorCheckerCard">
-          <div class="error-checker-header">
-            <div class="error-checker-title-wrap">
-              <span class="shield-icon">🛡️</span>
-              <h3 class="error-checker-title">Application Error & Compliance Checker</h3>
-              <span class="error-count-badge" id="errorCountBadge">Auditing profile...</span>
-            </div>
-            <button type="button" class="btn-secondary-sm" id="btnRecheckErrors">Re-check Rules</button>
-          </div>
-          <div class="error-checker-list" id="errorCheckerList">
-            <!-- Populated dynamically via app.js -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 2: College Options (Dream, Realistic, Safe) -->
-  <section id="colleges-section" class="section-wrapper bg-soft" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header flex-between">
-        <div>
-          <div class="section-badge">Step 2</div>
-          <h2 class="section-title">Institutional Matches</h2>
-          <p class="section-subtitle" id="collegesSubtext">Compare your selected entrance exam and course preferences with college admissions information.</p>
-        </div>
-        <label class="college-scope-control" for="collegeSearchScope">Search area
-          <select id="collegeSearchScope">
-            <option value="all-india" selected>All India</option>
-            <option value="home-state">Home state only</option>
+    <!-- Top Global Announcement & Trust Bar -->
+    <div class="top-announcement">
+      <div class="container announcement-inner">
+        <span class="announcement-badge">Advisory Notice</span>
+        <span class="announcement-text" id="t-announcement">Institutional guidance for first-generation students
+          navigating JoSAA, CSAB, state domicile quotas, and scholarships.</span>
+        <div class="lang-selector-wrap">
+          <label for="langSelect" class="lang-label">Language:</label>
+          <select id="langSelect" class="lang-dropdown">
+            <option value="en" selected>English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
           </select>
-        </label>
-        <!-- Tier Navigation Tabs -->
-        <div class="tier-tabs">
-          <button class="tier-tab" data-tier="all" id="tabAll">
-            All Matches <span class="tab-count" id="countAll">0</span>
-          </button>
-          <button class="tier-tab active" data-tier="realistic" id="tabRealistic">
-            Realistic Target <span class="tab-count" id="countRealistic">0</span>
-          </button>
-          <button class="tier-tab" data-tier="dream" id="tabDream">
-            Dream Reach <span class="tab-count" id="countDream">0</span>
-          </button>
-          <button class="tier-tab" data-tier="safe" id="tabSafe">
-            Safe Backup <span class="tab-count" id="countSafe">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Header -->
+    <header class="site-header">
+      <div class="container header-content">
+        <div class="brand">
+          <div class="brand-text">
+            <span class="brand-title">FIRST GEN NAVIGATOR</span>
+            <span class="brand-sub" id="t-tagline">Your path to college, simplified.</span>
+          </div>
+        </div>
+        <nav class="main-nav">
+          <a href="#profile-section" class="nav-link" id="nav-profile">Profile</a>
+          <a href="#colleges-section" class="nav-link" id="nav-colleges" data-analysis-required hidden>Colleges</a>
+          <a href="#scholarships-section" class="nav-link" id="nav-scholarships" data-analysis-required
+            hidden>Scholarships</a>
+          <a href="#calculator-section" class="nav-link" id="nav-calculator" data-analysis-required
+            hidden>Affordability</a>
+          <a href="#documents-section" class="nav-link" id="nav-documents" data-analysis-required hidden>Documents</a>
+          <a href="#readiness-section" class="nav-link" id="nav-readiness" data-analysis-required hidden>Readiness</a>
+          <a href="#deadlines-section" class="nav-link" id="nav-deadlines" data-analysis-required hidden>Deadlines</a>
+        </nav>
+        <div class="header-cta" id="headerCta" data-analysis-required hidden>
+          <button id="btnQuickRecalc" class="btn-secondary-sm" type="button">Refresh Matches</button>
+          <button id="btnOpenCompareHeader" class="btn-primary-sm" type="button">
+            <span>Compare</span>
+            <span class="compare-badge-count" id="compareHeaderCount">0</span>
           </button>
         </div>
       </div>
+    </header>
 
-      <!-- Explanatory Tip Banner -->
-      <div class="info-alert-banner" id="tierTipBanner">
-        <span id="tierTipText">These tiers are heuristic comparisons against seeded estimates, not admission probabilities. Verify current details with official counselling sources.</span>
-      </div>
-
-      <!-- College Cards Container -->
-      <div class="college-cards-grid" id="collegeCardsGrid">
-        <!-- Rendered dynamically via app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Scholarships & Eligibility Explanations -->
-  <section id="scholarships-section" class="section-wrapper bg-white" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">Step 3</div>
-        <h2 class="section-title">Scholarships & Fee Remissions</h2>
-        <p class="section-subtitle">Transparent criterion-by-criterion assessment detailing income ceilings, category rules, and required certificates.</p>
-      </div>
-
-      <div class="scholarship-cards-grid" id="scholarshipCardsGrid">
-        <!-- Rendered dynamically via app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Smart Affordability Calculator -->
-  <section id="calculator-section" class="section-wrapper bg-soft" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">Step 4</div>
-        <h2 class="section-title">Net Affordability Calculator</h2>
-        <p class="section-subtitle">Estimated Net Cost = Annual Tuition + Hostel and Mess − Applicable Scholarships.</p>
-      </div>
-
-      <div class="calculator-card">
-        <div class="calculator-controls">
-          <div class="calc-control-group">
-            <label for="calcCollegeSelect">Select Institution to Evaluate:</label>
-            <select id="calcCollegeSelect" class="calc-select">
-              <!-- Options populated dynamically -->
-            </select>
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-pill" id="heroPill">
+              <span class="pulse-dot"></span> <span id="heroPillText">Active Student: Asha Kumar (Jharkhand)</span>
+            </div>
+            <h1 class="hero-heading" id="t-heroHeading">Turn scattered college cutoffs and fee structures into one
+              clear, affordable path.</h1>
+            <p class="hero-subtext" id="t-subtagline">
+              We calculate the real out-of-pocket cost of education (Tuition + Hostel − Scholarship), identify safe
+              versus dream institutions, and guide you through quota verifications.
+            </p>
+            <div class="hero-quick-presets">
+              <span class="preset-label">Sample Student Profiles:</span>
+              <button class="preset-chip active" id="btnPresetAsha">Asha Kumar (Jharkhand, 92%ile, OBC)</button>
+              <button class="preset-chip" id="btnPresetAssam">Priyakhi Kakoti (Assam, 89%ile, OBC)</button>
+              <button class="preset-chip" id="btnPresetRahul">Rahul Verma (UP, 97%ile, GEN)</button>
+              <button class="preset-chip" id="btnPresetPriya">Priya Soren (Jharkhand, 78%ile, ST)</button>
+            </div>
           </div>
-          <div class="calc-control-group">
-            <label for="calcCustomScholarship">Applied Scholarship Relief (₹/year):</label>
-            <div class="input-with-display">
-              <input type="number" id="calcCustomScholarship" step="5000" min="0" value="50000" />
-              <span class="input-suffix">₹</span>
+          <div class="hero-stats-card" data-analysis-required hidden>
+            <div class="stat-item">
+              <div class="stat-number" id="statCollegesCount">10</div>
+              <div class="stat-title">Target Colleges</div>
+              <div class="stat-desc">Classified into Dream, Realistic, and Safe tiers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number stat-green" id="statScholarshipMax">₹50,000</div>
+              <div class="stat-title">Top Eligible Grant</div>
+              <div class="stat-desc" id="statScholarshipName">e-Kalyan Post-Matric OBC</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="statDocsReady">5 / 7</div>
+              <div class="stat-title">Document Verification</div>
+              <div class="stat-desc" id="statDocsStatus">2 critical documents pending</div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="calculator-breakdown-grid">
-          <div class="cost-pillar">
-            <div class="pillar-label">Annual Tuition Fee</div>
-            <div class="pillar-value" id="calcTuition">₹0</div>
-            <div class="pillar-sub" id="calcTfwNote">Base Academic Fee</div>
+    <!-- Section 1: Student Profile -->
+    <section id="profile-section" class="section-wrapper bg-white">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Step 1</div>
+          <h2 class="section-title">Student Profile & Academic Context</h2>
+          <p class="section-subtitle">Your score, state domicile, reservation category, and budget directly determine
+            quota benefits and fee remission eligibility.</p>
+        </div>
+
+        <form id="profileForm" class="profile-card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inputName">Full Name</label>
+              <input type="text" id="inputName" required placeholder="e.g. Asha Kumar" />
+            </div>
+
+            <div class="form-group">
+              <label for="inputExam">Entrance Exam</label>
+              <select id="inputExam" required>
+                <option value="JEE_MAIN">JEE Main</option>
+                <option value="JEE_ADVANCED">JEE Advanced</option>
+                <option value="NEET_UG">NEET UG</option>
+                <option value="CUET_UG">CUET UG</option>
+                <option value="CLAT">CLAT</option>
+                <option value="AILET">AILET</option>
+                <option value="BITSAT">BITSAT</option>
+                <option value="VITEEE">VITEEE</option>
+                <option value="MHT_CET">MHT CET</option>
+                <option value="KCET">KCET</option>
+                <option value="WBJEE">WBJEE</option>
+                <option value="KEAM">KEAM</option>
+                <option value="COMEDK">COMEDK UGET</option>
+                <option value="AP_EAPCET">AP EAPCET</option>
+                <option value="TS_EAPCET">TS EAPCET</option>
+                <option value="GUJCET">GUJCET</option>
+                <option value="OJEE">OJEE</option>
+                <option value="ASSAM_CEE">Assam CEE</option>
+                <option value="MET">Manipal MET</option>
+                <option value="SRMJEEE">SRMJEEE</option>
+                <option value="KIITEE">KIITEE</option>
+                <option value="NATA">NATA</option>
+                <option value="NIFT">NIFT Entrance</option>
+                <option value="UCEED">UCEED</option>
+                <option value="IPMAT">IPMAT</option>
+                <option value="NDA">NDA</option>
+                <option value="GATE">GATE</option>
+                <option value="OTHER">Other exam</option>
+              </select>
+            </div>
+            <div class="form-group" id="otherExamGroup" hidden>
+              <label for="inputOtherExam">Exam name</label>
+              <input type="text" id="inputOtherExam" maxlength="80" placeholder="Enter exam name" />
+            </div>
+            <div class="form-group">
+              <label for="inputStudyArea">Course area</label>
+              <select id="inputStudyArea" required>
+                <option value="engineering">Engineering & technology</option>
+                <option value="medical">Medical, dental & allied health</option>
+                <option value="university undergraduate">University undergraduate courses</option>
+                <option value="law">Law</option>
+                <option value="architecture">Architecture</option>
+                <option value="design">Design & fashion</option>
+                <option value="management">Management</option>
+                <option value="defence">Defence</option>
+                <option value="postgraduate">Postgraduate programs</option>
+                <option value="other">Other courses</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inputPercentile" id="examScoreLabel">JEE Main Percentile (0–100)</label>
+              <div class="input-with-display">
+                <input type="number" id="inputPercentile" min="0" max="100" step="0.1" required />
+                <span class="input-suffix" id="examScoreSuffix">%ile</span>
+              </div>
+              <small class="field-hint" id="examScoreHint">Enter your JEE Main percentile.</small>
+            </div>
+            <div class="form-group" id="neetRankGroup" hidden>
+              <label for="inputNeetRank">NEET All India Rank (AIR)</label>
+              <input type="number" id="inputNeetRank" min="1" step="1"
+                placeholder="Optional, from your NEET scorecard" />
+              <small class="field-hint">AIR will be used with course, quota, and category once a verified MCC cutoff
+                dataset is connected. Marks alone are not a reliable rank conversion.</small>
+            </div>
+            <div class="form-group">
+              <label for="inputCategory">Reservation Category</label>
+              <select id="inputCategory" required>
+                <option value="GEN">General (Open)</option>
+                <option value="OBC-NCL">OBC-NCL (Non-Creamy Layer)</option>
+                <option value="EWS">Economically Weaker Section (EWS)</option>
+                <option value="SC">Scheduled Caste (SC)</option>
+                <option value="ST">Scheduled Tribe (ST)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="inputState">Home State (Domicile)</label>
+              <select id="inputState" required>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Assam">Assam</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Maharashtra">Maharashtra</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="preferredBranchGroup">
+              <label for="inputBranch">Preferred Engineering Branch</label>
+              <select id="inputBranch" required>
+                <option value="CSE">Computer Science & Engineering (CSE)</option>
+                <option value="IT">Information Technology (IT)</option>
+                <option value="ECE">Electronics & Communication (ECE)</option>
+                <option value="ME">Mechanical Engineering (ME)</option>
+                <option value="EE">Electrical Engineering (EE)</option>
+                <option value="CE">Civil Engineering (CE)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="inputIncome">Annual Family Income (₹)</label>
+              <input type="number" id="inputIncome" step="10000" min="0" required />
+              <small class="field-hint" id="incomeHint">Required for TFW fee waiver and post-matric government
+                scholarships</small>
+            </div>
+
+            <div class="form-group">
+              <label for="inputBudget">Maximum Annual Education Budget (₹)</label>
+              <input type="number" id="inputBudget" step="10000" min="0" required />
+              <small class="field-hint">Include both academic tuition and hostel/mess expenses</small>
+            </div>
           </div>
-          <div class="cost-operator">+</div>
-          <div class="cost-pillar">
-            <div class="pillar-label">Hostel & Living</div>
-            <div class="pillar-value" id="calcHostel">₹0</div>
-            <div class="pillar-sub">Room and Mandatory Mess</div>
+
+          <div class="profile-actions">
+            <button type="submit" id="btnSaveProfile" class="btn-primary">
+              Update Profile & Recalculate
+            </button>
+            <span class="save-status" id="profileSaveStatus"></span>
           </div>
-          <div class="cost-operator">−</div>
-          <div class="cost-pillar pillar-relief">
-            <div class="pillar-label">Scholarship Relief</div>
-            <div class="pillar-value" id="calcScholarship">₹0</div>
-            <div class="pillar-sub">State / Central Subsidy</div>
+        </form>
+
+        <!-- Application Error & Inconsistency Checker -->
+        <div class="error-checker-wrapper" id="appErrorCheckerSection">
+          <div class="error-checker-card" id="appErrorCheckerCard">
+            <div class="error-checker-header">
+              <div class="error-checker-title-wrap">
+                <span class="shield-icon">🛡️</span>
+                <h3 class="error-checker-title">Application Error & Compliance Checker</h3>
+                <span class="error-count-badge" id="errorCountBadge">Auditing profile...</span>
+              </div>
+              <button type="button" class="btn-secondary-sm" id="btnRecheckErrors">Re-check Rules</button>
+            </div>
+            <div class="error-checker-list" id="errorCheckerList">
+              <!-- Populated dynamically via app.js -->
+            </div>
           </div>
-          <div class="cost-operator">=</div>
-          <div class="cost-pillar pillar-net">
-            <div class="pillar-label">Estimated Net Cost</div>
-            <div class="pillar-value-net" id="calcNetCost">₹0</div>
-            <div class="pillar-badge" id="calcAffordabilityBadge">Affordable</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: College Options (Dream, Realistic, Safe) -->
+    <section id="colleges-section" class="section-wrapper bg-soft" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header flex-between">
+          <div>
+            <div class="section-badge">Step 2</div>
+            <h2 class="section-title">Institutional Matches</h2>
+            <p class="section-subtitle" id="collegesSubtext">Compare your selected entrance exam and course preferences
+              with college admissions information.</p>
+          </div>
+          <label class="college-scope-control" for="collegeSearchScope">Search area
+            <select id="collegeSearchScope">
+              <option value="all-india" selected>All India</option>
+              <option value="home-state">Home state only</option>
+            </select>
+          </label>
+          <!-- Tier Navigation Tabs -->
+          <div class="tier-tabs">
+            <button class="tier-tab" data-tier="all" id="tabAll">
+              All Matches <span class="tab-count" id="countAll">0</span>
+            </button>
+            <button class="tier-tab active" data-tier="realistic" id="tabRealistic">
+              Realistic Target <span class="tab-count" id="countRealistic">0</span>
+            </button>
+            <button class="tier-tab" data-tier="dream" id="tabDream">
+              Dream Reach <span class="tab-count" id="countDream">0</span>
+            </button>
+            <button class="tier-tab" data-tier="safe" id="tabSafe">
+              Safe Backup <span class="tab-count" id="countSafe">0</span>
+            </button>
           </div>
         </div>
 
-        <div class="budget-comparison-bar-wrap">
-          <div class="budget-bar-labels">
-            <span>Net Out-of-Pocket: <strong id="barNetText">₹0</strong></span>
-            <span>Your Stated Budget: <strong id="barBudgetText">₹0</strong></span>
-          </div>
-          <div class="budget-bar-track">
-            <div class="budget-bar-fill" id="budgetBarFill" style="width: 50%;"></div>
-          </div>
-          <div class="budget-verdict-note" id="calcExplanationText">
-            The estimated net annual expense fits within your family's annual education budget.
-          </div>
+        <!-- Explanatory Tip Banner -->
+        <div class="info-alert-banner" id="tierTipBanner">
+          <span id="tierTipText">These tiers are heuristic comparisons against seeded estimates, not admission
+            probabilities. Verify current details with official counselling sources.</span>
+        </div>
+
+        <!-- College Cards Container -->
+        <div class="college-cards-grid" id="collegeCardsGrid">
+          <!-- Rendered dynamically via app.js -->
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Section 5: Alternative Pathways (Plan A / B / C) -->
-  <section id="alternatives-section" class="section-wrapper bg-white" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">Step 5</div>
-        <h2 class="section-title">Strategic Alternative Pathways</h2>
-        <p class="section-subtitle">Compare preferred and alternative branches against your profile. Costs exclude scholarships until eligibility is confirmed.</p>
+    <!-- Section 3: Scholarships & Eligibility Explanations -->
+    <section id="scholarships-section" class="section-wrapper bg-white" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Step 3</div>
+          <h2 class="section-title">Scholarships & Fee Remissions</h2>
+          <p class="section-subtitle">Transparent criterion-by-criterion assessment detailing income ceilings, category
+            rules, and required certificates.</p>
+        </div>
+
+        <div class="scholarship-cards-grid" id="scholarshipCardsGrid">
+          <!-- Rendered dynamically via app.js -->
+        </div>
       </div>
+    </section>
 
-      <div class="pathways-diagnostic-box" id="pathwaysDiagnostic">
-        <div id="pathwaysDiagnosticText">Analyzing alternatives...</div>
-      </div>
-
-      <div class="pathways-grid" id="pathwaysGrid">
-        <!-- Rendered dynamically -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Document Verification Vault -->
-  <section id="documents-section" class="section-wrapper bg-soft" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header flex-between">
-        <div>
+    <!-- Section 4: Smart Affordability Calculator -->
+    <section id="calculator-section" class="section-wrapper bg-soft" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header">
           <div class="section-badge">Step 4</div>
-          <h2 class="section-title">Document Verification Vault</h2>
-          <p class="section-subtitle">Upload certificates for automated OCR inspection, document-type verification, and PII masking.</p>
+          <h2 class="section-title">Net Affordability Calculator</h2>
+          <p class="section-subtitle">Estimated Net Cost = Annual Tuition + Hostel and Mess − Applicable Scholarships.
+          </p>
         </div>
-        <div class="vault-header-actions">
-          <div class="vault-score-badge" id="vaultScoreBadge">
-            <span id="vaultScoreText">5 of 7 Ready</span>
+
+        <div class="calculator-card">
+          <div class="calculator-controls">
+            <div class="calc-control-group">
+              <label for="calcCollegeSelect">Select Institution to Evaluate:</label>
+              <select id="calcCollegeSelect" class="calc-select">
+                <!-- Options populated dynamically -->
+              </select>
+            </div>
+            <div class="calc-control-group">
+              <label for="calcCustomScholarship">Applied Scholarship Relief (₹/year):</label>
+              <div class="input-with-display">
+                <input type="number" id="calcCustomScholarship" step="5000" min="0" value="50000" />
+                <span class="input-suffix">₹</span>
+              </div>
+            </div>
           </div>
-          <button id="btnAutoVerifyAllDocs" type="button" class="btn-secondary-sm" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd; font-weight:600;">⚡ Verify All Documents</button>
-          <button id="btnOpenUploadModalNew" class="btn-primary-sm">+ Upload & Verify Document</button>
+
+          <div class="calculator-breakdown-grid">
+            <div class="cost-pillar">
+              <div class="pillar-label">Annual Tuition Fee</div>
+              <div class="pillar-value" id="calcTuition">₹0</div>
+              <div class="pillar-sub" id="calcTfwNote">Base Academic Fee</div>
+            </div>
+            <div class="cost-operator">+</div>
+            <div class="cost-pillar">
+              <div class="pillar-label">Hostel & Living</div>
+              <div class="pillar-value" id="calcHostel">₹0</div>
+              <div class="pillar-sub">Room and Mandatory Mess</div>
+            </div>
+            <div class="cost-operator">−</div>
+            <div class="cost-pillar pillar-relief">
+              <div class="pillar-label">Scholarship Relief</div>
+              <div class="pillar-value" id="calcScholarship">₹0</div>
+              <div class="pillar-sub">State / Central Subsidy</div>
+            </div>
+            <div class="cost-operator">=</div>
+            <div class="cost-pillar pillar-net">
+              <div class="pillar-label">Estimated Net Cost</div>
+              <div class="pillar-value-net" id="calcNetCost">₹0</div>
+              <div class="pillar-badge" id="calcAffordabilityBadge">Affordable</div>
+            </div>
+          </div>
+
+          <div class="budget-comparison-bar-wrap">
+            <div class="budget-bar-labels">
+              <span>Net Out-of-Pocket: <strong id="barNetText">₹0</strong></span>
+              <span>Your Stated Budget: <strong id="barBudgetText">₹0</strong></span>
+            </div>
+            <div class="budget-bar-track">
+              <div class="budget-bar-fill" id="budgetBarFill" style="width: 50%;"></div>
+            </div>
+            <div class="budget-verdict-note" id="calcExplanationText">
+              The estimated net annual expense fits within your family's annual education budget.
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Drag & Drop OCR Ingestion Zone -->
-      <div class="doc-dropzone" id="docDropzone">
-        <input type="file" id="dropzoneFileInput" accept=".pdf,.png,.jpg,.jpeg" style="display:none;" />
-        <div class="dropzone-inner" id="dropzoneClickTarget">
-          <div class="dropzone-icon">📄</div>
-          <div class="dropzone-text">
-            <strong>Drag & drop any admission certificate here</strong> or <span class="dropzone-link">browse files</span>
-          </div>
-          <div class="dropzone-hint">Supports PDF, JPG, PNG &bull; Automated OCR Classification &bull; PII Masking Protected</div>
+    <!-- Section 5: Alternative Pathways (Plan A / B / C) -->
+    <section id="alternatives-section" class="section-wrapper bg-white" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Step 5</div>
+          <h2 class="section-title">Strategic Alternative Pathways</h2>
+          <p class="section-subtitle">Compare preferred and alternative branches against your profile. Costs exclude
+            scholarships until eligibility is confirmed.</p>
         </div>
-        <!-- OCR Live Scanning Banner -->
-        <div class="ocr-scanning-overlay" id="ocrScanningOverlay" style="display:none;">
-          <div class="ocr-spinner"></div>
-          <div class="ocr-scan-text">
-            <strong id="ocrScanTitle">Analyzing Document via OCR...</strong>
-            <span id="ocrScanSub">Classifying certificate type and verifying authenticity markers</span>
+
+        <div class="pathways-diagnostic-box" id="pathwaysDiagnostic">
+          <div id="pathwaysDiagnosticText">Analyzing alternatives...</div>
+        </div>
+
+        <div class="pathways-grid" id="pathwaysGrid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Document Verification Vault -->
+    <section id="documents-section" class="section-wrapper bg-soft" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header flex-between">
+          <div>
+            <div class="section-badge">Step 4</div>
+            <h2 class="section-title">Document Verification Vault</h2>
+            <p class="section-subtitle">Upload certificates for automated OCR inspection, document-type verification,
+              and PII masking.</p>
+          </div>
+          <div class="vault-header-actions">
+            <div class="vault-score-badge" id="vaultScoreBadge">
+              <span id="vaultScoreText">5 of 7 Ready</span>
+            </div>
+            <button id="btnAutoVerifyAllDocs" type="button" class="btn-secondary-sm"
+              style="font-weight:600;">Verify All
+              Documents</button>
+            <button id="btnOpenUploadModalNew" class="btn-primary-sm">+ Upload & Verify Document</button>
+          </div>
+        </div>
+
+        <!-- Drag & Drop OCR Ingestion Zone -->
+        <div class="doc-dropzone" id="docDropzone">
+          <input type="file" id="dropzoneFileInput" accept=".pdf,.png,.jpg,.jpeg" style="display:none;" />
+          <div class="dropzone-inner" id="dropzoneClickTarget">
+            <div class="dropzone-icon">+</div>
+            <div class="dropzone-text">
+              <strong>Drag & drop any admission certificate here</strong> or <span class="dropzone-link">browse
+                files</span>
+            </div>
+            <div class="dropzone-hint">Supports PDF, JPG, PNG &bull; Automated OCR Classification &bull; PII Masking
+              Protected</div>
+          </div>
+          <!-- OCR Live Scanning Banner -->
+          <div class="ocr-scanning-overlay" id="ocrScanningOverlay" style="display:none;">
+            <div class="ocr-spinner"></div>
+            <div class="ocr-scan-text">
+              <strong id="ocrScanTitle">Analyzing Document via OCR...</strong>
+              <span id="ocrScanSub">Classifying certificate type and verifying authenticity markers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="documents-grid" id="documentsGrid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Application Readiness Score & What Should I Do Next? -->
+    <section id="readiness-section" class="section-wrapper bg-white" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Step 5</div>
+          <h2 class="section-title">Application Readiness & Strategic Action Plan</h2>
+          <p class="section-subtitle">Real-time composite readiness score combining document verification, quota
+            eligibility, and deadline buffers.</p>
+        </div>
+
+        <div class="readiness-grid">
+          <!-- Readiness Score Card -->
+          <div class="readiness-score-card">
+            <div class="readiness-gauge-wrap">
+              <div class="readiness-gauge-circle" id="readinessGaugeCircle">
+                <svg class="gauge-svg" viewBox="0 0 120 120">
+                  <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                  <circle class="gauge-progress" id="readinessGaugeBar" cx="60" cy="60" r="50"></circle>
+                </svg>
+                <div class="gauge-inner-content">
+                  <span class="gauge-pct" id="readinessScoreVal">82%</span>
+                  <span class="gauge-sublabel">Ready</span>
+                </div>
+              </div>
+            </div>
+            <div class="readiness-status-text">
+              <h4 class="readiness-tier-title" id="readinessTierTitle">Competitive Readiness</h4>
+              <p class="readiness-tier-desc" id="readinessTierDesc">Your core academic profile is verified. Resolving
+                pending items will achieve 100% submission security.</p>
+            </div>
+
+            <div class="readiness-breakdown-bars">
+              <div class="breakdown-bar-item">
+                <div class="breakdown-label-row">
+                  <span>Document Verification (40% weight)</span>
+                  <strong id="barDocsVal">32%</strong>
+                </div>
+                <div class="breakdown-track">
+                  <div class="breakdown-fill fill-docs" id="barDocsFill" style="width: 80%;"></div>
+                </div>
+              </div>
+              <div class="breakdown-bar-item">
+                <div class="breakdown-label-row">
+                  <span>Profile & Quota Eligibility (30% weight)</span>
+                  <strong id="barProfileVal">30%</strong>
+                </div>
+                <div class="breakdown-track">
+                  <div class="breakdown-fill fill-profile" id="barProfileFill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="breakdown-bar-item">
+                <div class="breakdown-label-row">
+                  <span>Deadline Safety Buffer (30% weight)</span>
+                  <strong id="barDeadlineVal">20%</strong>
+                </div>
+                <div class="breakdown-track">
+                  <div class="breakdown-fill fill-deadline" id="barDeadlineFill" style="width: 66%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Instant Boosters -->
+            <div class="readiness-boosters">
+              <span class="boosters-title">Instant Score Boosters:</span>
+              <div class="boosters-list" id="readinessBoostersList">
+                <!-- Rendered dynamically via app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- What Should I Do Next? -->
+          <div class="what-next-card" id="next-actions-section">
+            <div class="what-next-header">
+              <div>
+                <span class="section-badge-amber">Action Engine</span>
+                <h3 class="what-next-title">“What Should I Do Next?”</h3>
+              </div>
+              <span class="what-next-subtitle">Top prioritized actions to maximize admission probability & avoid missed
+                deadlines:</span>
+            </div>
+            <div class="what-next-actions-list" id="whatNextActionsList">
+              <!-- Populated dynamically via app.js -->
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="documents-grid" id="documentsGrid">
-        <!-- Rendered dynamically -->
+    <!-- Section 6: Admission Deadlines & Deadline Risk Monitoring -->
+    <section id="deadlines-section" class="section-wrapper bg-soft" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header flex-between">
+          <div>
+            <div class="section-badge">Step 6</div>
+            <h2 class="section-title">Admission Deadlines & Deadline Risk Monitoring</h2>
+            <p class="section-subtitle">Real-time countdown calculation with automated deadline risk assessment based on
+              missing certificates.</p>
+          </div>
+          <div class="deadline-filter-tabs">
+            <button class="d-filter-btn active" data-filter="all">All Deadlines</button>
+            <button class="d-filter-btn filter-high-risk" data-filter="high-risk">High Risk Only</button>
+            <button class="d-filter-btn" data-filter="admission">Admissions</button>
+            <button class="d-filter-btn" data-filter="scholarship">Scholarships</button>
+          </div>
+        </div>
+
+        <div class="roadmap-and-deadlines-grid">
+          <!-- Deadlines Column -->
+          <div class="deadlines-col">
+            <h3 class="col-title">Upcoming Admission & Scholarship Deadlines</h3>
+            <div class="deadlines-list" id="deadlinesList">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Dynamic Roadmap Column -->
+          <div class="roadmap-col">
+            <h3 class="col-title">Milestone Roadmap</h3>
+            <div class="roadmap-timeline" id="roadmapTimeline">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7B: Post-Exam Counselling Toolkit -->
+    <section id="counselling-toolkit-section" class="section-wrapper" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header flex-between">
+          <div>
+            <div class="section-badge">Counselling Toolkit</div>
+            <h2 class="section-title">Choice-Filling, Round Advisor & Loan/TFW Planner</h2>
+            <p class="section-subtitle">Everything a paid counsellor does — generated automatically from your rank,
+              category, and budget.</p>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn-primary" id="btnExportChoiceList" type="button">Export Choice List (CSV)</button>
+            <button class="btn-secondary" id="btnPrintReport" type="button"
+              style="padding:0.65rem 1.1rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-weight:600;">Print
+              / Save PDF Report</button>
+          </div>
+        </div>
+
+        <div class="grid-3"
+          style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+          <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
+            <h3 style="margin-top:0;">1. Auto Choice-Filling Order</h3>
+            <p style="font-size:0.9rem; color:#475569;">Ordered <strong>Dream &rarr; Realistic &rarr; Safe</strong> so
+              you never lock a lower preference by mistake.</p>
+            <div id="choiceFillingList"
+              style="max-height: 280px; overflow-y: auto; font-size: 0.88rem; margin-top: 0.75rem;">
+              <p class="text-muted">Update your profile to generate your ordered preference list.</p>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
+            <h3 style="margin-top:0;">2. Freeze / Float / Slide Advisor</h3>
+            <p style="font-size:0.9rem; color:#475569;">Select your current round allotment status:</p>
+            <select id="roundStatusSelect" class="form-control"
+              style="width:100%; padding:0.55rem; margin-bottom:0.75rem; border-radius:8px; border:1px solid #cbd5e1;">
+              <option value="none">No seat allotted in this round</option>
+              <option value="safe">Allotted a Safe / Lower preference</option>
+              <option value="realistic">Allotted a Realistic preference (want better branch in same college)</option>
+              <option value="dream">Allotted my #1 / Dream preference</option>
+            </select>
+            <div id="roundAdvisorOutput"
+              style="padding: 0.9rem; border-radius: 10px; background: #f8fafc; font-size: 0.9rem; line-height: 1.5;">
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
+            <h3 style="margin-top:0;">3. Education Loan &amp; TFW Planner</h3>
+            <p style="font-size:0.9rem; color:#475569;">Based on your family income and education budget:</p>
+            <div id="loanTfwOutput" style="font-size: 0.9rem; line-height: 1.55; margin-top: 0.5rem;">
+              <p class="text-muted">Update your profile to check TFW &amp; PM-Vidyalaxmi eligibility.</p>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
+            <h3 style="margin-top:0;">4. Cutoff Time Machine</h3>
+            <p style="font-size:0.9rem; color:#475569;">Slide year to see historical JoSAA closing rank movement:</p>
+            <input id="timeMachineYear" type="range" min="2017" max="2020" value="2020" style="width:100%;" />
+            <div id="timeMachineOutput" style="font-size:0.88rem; margin-top:0.5rem; color:#0f172a;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: My Admission Progress (Neon DB-backed) -->
+    <section id="progress-section" class="section-wrapper bg-soft" data-analysis-required hidden>
+      <div class="container">
+        <div class="section-header flex-between">
+          <div>
+            <div class="section-badge">My Progress</div>
+            <h2 class="section-title">Admission Progress Dashboard</h2>
+            <p class="section-subtitle" id="progressSubtitle">Track your key milestones. Sign in to save progress across
+              devices.</p>
+            <p class="progress-save-status" id="progressSaveStatus" role="status" aria-live="polite"></p>
+          </div>
+          <div id="progressLoginPrompt" class="progress-login-cta" style="display:none;">
+            <button class="btn-primary" onclick="openAuthGate();">Sign In to Save Progress</button>
+          </div>
+        </div>
+        <div class="progress-steps-grid" id="progressStepsGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-info">
+          <div class="footer-logo">FIRST GEN NAVIGATOR</div>
+          <p class="footer-tag">Independent academic guidance platform for first-generation Indian students. Cutoffs and
+            fees verified against official counselling records.</p>
+        </div>
+        <div class="footer-links">
+          <span class="footer-note">Java Backend (JDK 26) with REST Architecture</span>
+          <span class="footer-copyright">First Gen Navigator. Academic Advisory Service.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal: Why This Match? Explanation -->
+    <div class="modal-backdrop" id="whyMatchModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title" id="modalCollegeName">Match Evaluation</h3>
+          </div>
+          <button class="modal-close" id="btnCloseWhyMatchModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="ai-reasoning-content" id="modalAiReasoning">
+            Generating match evaluation...
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary-sm" id="btnCloseWhyMatchBtn">Close</button>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- Section 5: Application Readiness Score & What Should I Do Next? -->
-  <section id="readiness-section" class="section-wrapper bg-white" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">Step 5</div>
-        <h2 class="section-title">Application Readiness & Strategic Action Plan</h2>
-        <p class="section-subtitle">Real-time composite readiness score combining document verification, quota eligibility, and deadline buffers.</p>
-      </div>
-
-      <div class="readiness-grid">
-        <!-- Readiness Score Card -->
-        <div class="readiness-score-card">
-          <div class="readiness-gauge-wrap">
-            <div class="readiness-gauge-circle" id="readinessGaugeCircle">
-              <svg class="gauge-svg" viewBox="0 0 120 120">
-                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
-                <circle class="gauge-progress" id="readinessGaugeBar" cx="60" cy="60" r="50"></circle>
-              </svg>
-              <div class="gauge-inner-content">
-                <span class="gauge-pct" id="readinessScoreVal">82%</span>
-                <span class="gauge-sublabel">Ready</span>
-              </div>
-            </div>
+    <!-- Modal: Document Upload & Verification -->
+    <div class="modal-backdrop" id="uploadDocModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title" id="uploadModalTitle">Upload & Verify Certificate</h3>
+            <p class="modal-sub">Files are scanned with OCR to classify document type and mask sensitive PII.</p>
           </div>
-          <div class="readiness-status-text">
-            <h4 class="readiness-tier-title" id="readinessTierTitle">Competitive Readiness</h4>
-            <p class="readiness-tier-desc" id="readinessTierDesc">Your core academic profile is verified. Resolving pending items will achieve 100% submission security.</p>
-          </div>
-          
-          <div class="readiness-breakdown-bars">
-            <div class="breakdown-bar-item">
-              <div class="breakdown-label-row">
-                <span>Document Verification (40% weight)</span>
-                <strong id="barDocsVal">32%</strong>
-              </div>
-              <div class="breakdown-track"><div class="breakdown-fill fill-docs" id="barDocsFill" style="width: 80%;"></div></div>
-            </div>
-            <div class="breakdown-bar-item">
-              <div class="breakdown-label-row">
-                <span>Profile & Quota Eligibility (30% weight)</span>
-                <strong id="barProfileVal">30%</strong>
-              </div>
-              <div class="breakdown-track"><div class="breakdown-fill fill-profile" id="barProfileFill" style="width: 100%;"></div></div>
-            </div>
-            <div class="breakdown-bar-item">
-              <div class="breakdown-label-row">
-                <span>Deadline Safety Buffer (30% weight)</span>
-                <strong id="barDeadlineVal">20%</strong>
-              </div>
-              <div class="breakdown-track"><div class="breakdown-fill fill-deadline" id="barDeadlineFill" style="width: 66%;"></div></div>
-            </div>
-          </div>
-
-          <!-- Instant Boosters -->
-          <div class="readiness-boosters">
-            <span class="boosters-title">⚡ Instant Score Boosters:</span>
-            <div class="boosters-list" id="readinessBoostersList">
-              <!-- Rendered dynamically via app.js -->
-            </div>
-          </div>
+          <button class="modal-close" id="btnCloseUploadModal">&times;</button>
         </div>
-
-        <!-- What Should I Do Next? -->
-        <div class="what-next-card" id="next-actions-section">
-          <div class="what-next-header">
-            <div>
-              <span class="section-badge-amber">Action Engine</span>
-              <h3 class="what-next-title">“What Should I Do Next?”</h3>
-            </div>
-            <span class="what-next-subtitle">Top prioritized actions to maximize admission probability & avoid missed deadlines:</span>
+        <form id="uploadDocForm" class="modal-body">
+          <div class="form-group">
+            <label for="uploadDocTypeSelect">Target Document Type</label>
+            <select id="uploadDocTypeSelect" class="form-group select">
+              <option value="Aadhaar">Aadhaar Card</option>
+              <option value="Income Certificate">Annual Family Income Certificate (Tehsildar/SDO)</option>
+              <option value="Domicile Certificate">State Domicile / Residential Certificate</option>
+              <option value="Caste Certificate">Caste / Category Certificate (OBC/EWS/SC/ST)</option>
+              <option value="JEE Scorecard">JEE Main Official Scorecard</option>
+              <option value="Class 10 Marksheet">Class 10 Board Marksheet & Certificate</option>
+              <option value="Class 12 Marksheet">Class 12 Board Marksheet & Certificate</option>
+              <option value="Bank Details">Bank Passbook / Cancelled Cheque</option>
+              <option value="Other">Other Institutional Verification Certificate</option>
+            </select>
           </div>
-          <div class="what-next-actions-list" id="whatNextActionsList">
+
+          <div class="form-group" id="customDocTypeGroup" style="display: none;">
+            <label for="customDocTypeName">Specify Certificate Name</label>
+            <input type="text" id="customDocTypeName"
+              placeholder="e.g. Disability Certificate, Character Certificate" />
+          </div>
+
+          <div class="form-group">
+            <label for="realFileInput">Select File to Verify</label>
+            <input type="file" id="realFileInput" accept=".pdf,.jpg,.jpeg,.png"
+              style="padding: 0.5rem; background: var(--color-slate-100); width: 100%; border-radius: var(--radius-sm);" />
+            <small class="field-hint">Accepted formats: PDF, JPG, PNG (Max 10MB) &bull; DigiLocker scans
+              accepted</small>
+          </div>
+
+          <!-- Real-time OCR Classification Preview Box -->
+          <div class="ocr-preview-box" id="ocrUploadPreviewBox" style="display: none;">
+            <div class="ocr-preview-header">
+              <span class="ocr-preview-title">Automated Classification & Verification:</span>
+              <span class="ocr-preview-badge" id="ocrVerificationBadge">Scanning...</span>
+            </div>
+            <div class="ocr-detected-text" id="ocrDetectedText">
+              Extracting text and identifying issuing authority...
+            </div>
+            <div class="ocr-privacy-notice">
+              <span><strong>Privacy Guard:</strong> Sensitive identification numbers (Aadhaar / Bank Account) are
+                automatically masked before saving.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="uploadFileName">Recorded Certificate File Name</label>
+            <input type="text" id="uploadFileName" required placeholder="e.g. income_certificate_2026.pdf" />
+          </div>
+        </form>
+        <div class="modal-footer">
+          <button class="btn-secondary-sm" id="btnCancelUpload">Cancel</button>
+          <button class="btn-primary-sm" id="btnConfirmUpload">Confirm & Save Verified Document</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Document Privacy & Audit Log -->
+    <div class="modal-backdrop" id="docAuditModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title" id="docAuditTitle">Document Verification & Privacy Audit</h3>
+            <p class="modal-sub">Review certificate authentication markers and privacy protection log.</p>
+          </div>
+          <button class="modal-close" id="btnCloseDocAuditModal">&times;</button>
+        </div>
+        <div class="modal-body" id="docAuditBody">
+          <!-- Rendered dynamically via app.js -->
+        </div>
+        <div class="modal-footer flex-between">
+          <button class="btn-danger-sm" id="btnDeleteDocument">Delete Document Permanently</button>
+          <button class="btn-secondary-sm" id="btnCloseDocAuditFooter">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Opportunity Comparison Matrix -->
+    <div class="modal-backdrop" id="compareModal">
+      <div class="modal-dialog modal-dialog-lg">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title">Opportunity Comparison Matrix</h3>
+            <p class="modal-sub">Compare colleges and scholarships side-by-side by fees, cutoffs, eligibility, and net
+              out-of-pocket costs.</p>
+          </div>
+          <button class="modal-close" id="btnCloseCompareModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="compare-toggle-bar">
+            <button class="btn-tab-toggle active" id="tabCompareColleges">Institutions Comparison</button>
+            <button class="btn-tab-toggle" id="tabCompareScholarships">Scholarships Comparison</button>
+          </div>
+          <div class="compare-matrix-scroll" id="compareMatrixContainer">
             <!-- Populated dynamically via app.js -->
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 6: Admission Deadlines & Deadline Risk Monitoring -->
-  <section id="deadlines-section" class="section-wrapper bg-soft" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header flex-between">
-        <div>
-          <div class="section-badge">Step 6</div>
-          <h2 class="section-title">Admission Deadlines & Deadline Risk Monitoring</h2>
-          <p class="section-subtitle">Real-time countdown calculation with automated deadline risk assessment based on missing certificates.</p>
-        </div>
-        <div class="deadline-filter-tabs">
-          <button class="d-filter-btn active" data-filter="all">All Deadlines</button>
-          <button class="d-filter-btn filter-high-risk" data-filter="high-risk">🚨 High Risk Only</button>
-          <button class="d-filter-btn" data-filter="admission">Admissions</button>
-          <button class="d-filter-btn" data-filter="scholarship">Scholarships</button>
-        </div>
-      </div>
-
-      <div class="roadmap-and-deadlines-grid">
-        <!-- Deadlines Column -->
-        <div class="deadlines-col">
-          <h3 class="col-title">Upcoming Admission & Scholarship Deadlines</h3>
-          <div class="deadlines-list" id="deadlinesList">
-            <!-- Rendered dynamically -->
-          </div>
-        </div>
-
-        <!-- Dynamic Roadmap Column -->
-        <div class="roadmap-col">
-          <h3 class="col-title">Milestone Roadmap</h3>
-          <div class="roadmap-timeline" id="roadmapTimeline">
-            <!-- Rendered dynamically -->
-          </div>
+        <div class="modal-footer flex-between">
+          <button class="btn-secondary-sm" id="btnClearCompareModal">Clear All Selections</button>
+          <button class="btn-secondary-sm" id="btnCloseCompareFooter">Close</button>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Section 7B: Post-Exam Counselling Toolkit -->
-  <section id="counselling-toolkit-section" class="section-wrapper" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header flex-between">
-        <div>
-          <div class="section-badge">Counselling Toolkit</div>
-          <h2 class="section-title">Choice-Filling, Round Advisor & Loan/TFW Planner</h2>
-          <p class="section-subtitle">Everything a paid counsellor does — generated automatically from your rank, category, and budget.</p>
+    <!-- Floating Comparison Dock -->
+    <div class="floating-compare-bar" id="floatingCompareBar" style="display: none;">
+      <div class="compare-bar-content">
+        <div class="compare-bar-left">
+          <span class="compare-summary-text" id="compareSummaryText">0 items selected to compare</span>
         </div>
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <button class="btn-primary" id="btnExportChoiceList" type="button">Export Choice List (CSV)</button>
-          <button class="btn-secondary" id="btnPrintReport" type="button" style="padding:0.65rem 1.1rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-weight:600;">Print / Save PDF Report</button>
-        </div>
-      </div>
-
-      <div class="grid-3" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-        <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
-          <h3 style="margin-top:0;">1. Auto Choice-Filling Order</h3>
-          <p style="font-size:0.9rem; color:#475569;">Ordered <strong>Dream &rarr; Realistic &rarr; Safe</strong> so you never lock a lower preference by mistake.</p>
-          <div id="choiceFillingList" style="max-height: 280px; overflow-y: auto; font-size: 0.88rem; margin-top: 0.75rem;">
-            <p class="text-muted">Update your profile to generate your ordered preference list.</p>
-          </div>
-        </div>
-
-        <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
-          <h3 style="margin-top:0;">2. Freeze / Float / Slide Advisor</h3>
-          <p style="font-size:0.9rem; color:#475569;">Select your current round allotment status:</p>
-          <select id="roundStatusSelect" class="form-control" style="width:100%; padding:0.55rem; margin-bottom:0.75rem; border-radius:8px; border:1px solid #cbd5e1;">
-            <option value="none">No seat allotted in this round</option>
-            <option value="safe">Allotted a Safe / Lower preference</option>
-            <option value="realistic">Allotted a Realistic preference (want better branch in same college)</option>
-            <option value="dream">Allotted my #1 / Dream preference</option>
-          </select>
-          <div id="roundAdvisorOutput" style="padding: 0.9rem; border-radius: 10px; background: #f8fafc; font-size: 0.9rem; line-height: 1.5;"></div>
-        </div>
-
-        <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
-          <h3 style="margin-top:0;">3. Education Loan &amp; TFW Planner</h3>
-          <p style="font-size:0.9rem; color:#475569;">Based on your family income and education budget:</p>
-          <div id="loanTfwOutput" style="font-size: 0.9rem; line-height: 1.55; margin-top: 0.5rem;">
-            <p class="text-muted">Update your profile to check TFW &amp; PM-Vidyalaxmi eligibility.</p>
-          </div>
-        </div>
-
-        <div class="card" style="padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0;">
-          <h3 style="margin-top:0;">4. Cutoff Time Machine</h3>
-          <p style="font-size:0.9rem; color:#475569;">Slide year to see historical JoSAA closing rank movement:</p>
-          <input id="timeMachineYear" type="range" min="2017" max="2020" value="2020" style="width:100%;" />
-          <div id="timeMachineOutput" style="font-size:0.88rem; margin-top:0.5rem; color:#0f172a;"></div>
+        <div class="compare-bar-right">
+          <button class="btn-clear-compare" id="btnClearCompare">Clear</button>
+          <button class="btn-primary-sm" id="btnOpenCompareFloating">Compare Opportunities &rarr;</button>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Section 8: My Admission Progress (Neon DB-backed) -->
-  <section id="progress-section" class="section-wrapper bg-soft" data-analysis-required hidden>
-    <div class="container">
-      <div class="section-header flex-between">
-        <div>
-          <div class="section-badge">My Progress</div>
-          <h2 class="section-title">Admission Progress Dashboard</h2>
-          <p class="section-subtitle" id="progressSubtitle">Track your key milestones. Sign in to save progress across devices.</p>
-          <p class="progress-save-status" id="progressSaveStatus" role="status" aria-live="polite"></p>
-        </div>
-        <div id="progressLoginPrompt" class="progress-login-cta" style="display:none;">
-          <button class="btn-primary" onclick="openAuthGate();">Sign In to Save Progress</button>
-        </div>
-      </div>
-      <div class="progress-steps-grid" id="progressStepsGrid">
-        <!-- Rendered by app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-info">
-        <div class="footer-logo">FIRST GEN NAVIGATOR</div>
-        <p class="footer-tag">Independent academic guidance platform for first-generation Indian students. Cutoffs and fees verified against official counselling records.</p>
-      </div>
-      <div class="footer-links">
-        <span class="footer-note">Java Backend (JDK 26) with REST Architecture</span>
-        <span class="footer-copyright">First Gen Navigator. Academic Advisory Service.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Modal: Why This Match? Explanation -->
-  <div class="modal-backdrop" id="whyMatchModal">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h3 class="modal-title" id="modalCollegeName">Match Evaluation</h3>
-        </div>
-        <button class="modal-close" id="btnCloseWhyMatchModal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="ai-reasoning-content" id="modalAiReasoning">
-          Generating match evaluation...
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-secondary-sm" id="btnCloseWhyMatchBtn">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Document Upload & Verification -->
-  <div class="modal-backdrop" id="uploadDocModal">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h3 class="modal-title" id="uploadModalTitle">Upload & Verify Certificate</h3>
-          <p class="modal-sub">Files are scanned with OCR to classify document type and mask sensitive PII.</p>
-        </div>
-        <button class="modal-close" id="btnCloseUploadModal">&times;</button>
-      </div>
-      <form id="uploadDocForm" class="modal-body">
-        <div class="form-group">
-          <label for="uploadDocTypeSelect">Target Document Type</label>
-          <select id="uploadDocTypeSelect" class="form-group select">
-            <option value="Aadhaar">Aadhaar Card</option>
-            <option value="Income Certificate">Annual Family Income Certificate (Tehsildar/SDO)</option>
-            <option value="Domicile Certificate">State Domicile / Residential Certificate</option>
-            <option value="Caste Certificate">Caste / Category Certificate (OBC/EWS/SC/ST)</option>
-            <option value="JEE Scorecard">JEE Main Official Scorecard</option>
-            <option value="Class 10 Marksheet">Class 10 Board Marksheet & Certificate</option>
-            <option value="Class 12 Marksheet">Class 12 Board Marksheet & Certificate</option>
-            <option value="Bank Details">Bank Passbook / Cancelled Cheque</option>
-            <option value="Other">Other Institutional Verification Certificate</option>
-          </select>
-        </div>
-
-        <div class="form-group" id="customDocTypeGroup" style="display: none;">
-          <label for="customDocTypeName">Specify Certificate Name</label>
-          <input type="text" id="customDocTypeName" placeholder="e.g. Disability Certificate, Character Certificate" />
-        </div>
-
-        <div class="form-group">
-          <label for="realFileInput">Select File to Verify</label>
-          <input type="file" id="realFileInput" accept=".pdf,.jpg,.jpeg,.png" style="padding: 0.5rem; background: var(--color-slate-100); width: 100%; border-radius: var(--radius-sm);" />
-          <small class="field-hint">Accepted formats: PDF, JPG, PNG (Max 10MB) &bull; DigiLocker scans accepted</small>
-        </div>
-
-        <!-- Real-time OCR Classification Preview Box -->
-        <div class="ocr-preview-box" id="ocrUploadPreviewBox" style="display: none;">
-          <div class="ocr-preview-header">
-            <span class="ocr-preview-title">Automated Classification & Verification:</span>
-            <span class="ocr-preview-badge" id="ocrVerificationBadge">Scanning...</span>
-          </div>
-          <div class="ocr-detected-text" id="ocrDetectedText">
-            Extracting text and identifying issuing authority...
-          </div>
-          <div class="ocr-privacy-notice">
-            <span>🔒 <strong>Privacy Guard:</strong> Sensitive identification numbers (Aadhaar / Bank Account) are automatically masked before saving.</span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="uploadFileName">Recorded Certificate File Name</label>
-          <input type="text" id="uploadFileName" required placeholder="e.g. income_certificate_2026.pdf" />
-        </div>
-      </form>
-      <div class="modal-footer">
-        <button class="btn-secondary-sm" id="btnCancelUpload">Cancel</button>
-        <button class="btn-primary-sm" id="btnConfirmUpload">Confirm & Save Verified Document</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Document Privacy & Audit Log -->
-  <div class="modal-backdrop" id="docAuditModal">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h3 class="modal-title" id="docAuditTitle">Document Verification & Privacy Audit</h3>
-          <p class="modal-sub">Review certificate authentication markers and privacy protection log.</p>
-        </div>
-        <button class="modal-close" id="btnCloseDocAuditModal">&times;</button>
-      </div>
-      <div class="modal-body" id="docAuditBody">
-        <!-- Rendered dynamically via app.js -->
-      </div>
-      <div class="modal-footer flex-between">
-        <button class="btn-danger-sm" id="btnDeleteDocument">🗑️ Delete Document Permanently</button>
-        <button class="btn-secondary-sm" id="btnCloseDocAuditFooter">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Opportunity Comparison Matrix -->
-  <div class="modal-backdrop" id="compareModal">
-    <div class="modal-dialog modal-dialog-lg">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h3 class="modal-title">Opportunity Comparison Matrix</h3>
-          <p class="modal-sub">Compare colleges and scholarships side-by-side by fees, cutoffs, eligibility, and net out-of-pocket costs.</p>
-        </div>
-        <button class="modal-close" id="btnCloseCompareModal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="compare-toggle-bar">
-          <button class="btn-tab-toggle active" id="tabCompareColleges">Institutions Comparison</button>
-          <button class="btn-tab-toggle" id="tabCompareScholarships">Scholarships Comparison</button>
-        </div>
-        <div class="compare-matrix-scroll" id="compareMatrixContainer">
-          <!-- Populated dynamically via app.js -->
-        </div>
-      </div>
-      <div class="modal-footer flex-between">
-        <button class="btn-secondary-sm" id="btnClearCompareModal">Clear All Selections</button>
-        <button class="btn-secondary-sm" id="btnCloseCompareFooter">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Comparison Dock -->
-  <div class="floating-compare-bar" id="floatingCompareBar" style="display: none;">
-    <div class="compare-bar-content">
-      <div class="compare-bar-left">
-        <span class="compare-icon">⚖️</span>
-        <span class="compare-summary-text" id="compareSummaryText">0 items selected to compare</span>
-      </div>
-      <div class="compare-bar-right">
-        <button class="btn-clear-compare" id="btnClearCompare">Clear</button>
-        <button class="btn-primary-sm" id="btnOpenCompareFloating">Compare Opportunities &rarr;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Container -->
-  <div class="toast-container" id="toastContainer"></div>
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
   </div>
 
   <!-- Authentication gate: the application shell stays hidden until Supabase confirms a session. -->
   <main class="auth-gate" id="authGate">
     <section class="auth-gate-intro">
       <a class="auth-gate-brand" href="#" aria-label="First Gen Navigator home">
-        <span class="brand-symbol">FGN</span>
         <span class="brand-text">
           <span class="brand-title">FIRST GEN NAVIGATOR</span>
           <span class="brand-sub">Your path to college, simplified.</span>
@@ -868,7 +921,8 @@
       <div class="auth-gate-message">
         <span class="auth-gate-eyebrow">Your next chapter starts here</span>
         <h1>Make your college journey clearer.</h1>
-        <p>Sign in to explore college matches, understand costs and scholarships, and keep your admission plan in one place.</p>
+        <p>Sign in to explore college matches, understand costs and scholarships, and keep your admission plan in one
+          place.</p>
         <ul class="auth-gate-benefits">
           <li><span aria-hidden="true">&#10003;</span> College and affordability comparisons</li>
           <li><span aria-hidden="true">&#10003;</span> A personal admission progress tracker</li>
@@ -885,8 +939,10 @@
         <div class="auth-gate-connection" id="authGateConnection" role="status" aria-live="polite"></div>
 
         <div class="auth-tab-toggle" role="tablist" aria-label="Account access">
-          <button class="auth-tab active" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="loginForm" onclick="switchAuthTab('login')">Sign In</button>
-          <button class="auth-tab" id="tabSignup" type="button" role="tab" aria-selected="false" aria-controls="signupForm" onclick="switchAuthTab('signup')">Create Account</button>
+          <button class="auth-tab active" id="tabLogin" type="button" role="tab" aria-selected="true"
+            aria-controls="loginForm" onclick="switchAuthTab('login')">Sign In</button>
+          <button class="auth-tab" id="tabSignup" type="button" role="tab" aria-selected="false"
+            aria-controls="signupForm" onclick="switchAuthTab('signup')">Create Account</button>
         </div>
 
         <form id="loginForm" class="auth-form" role="tabpanel" aria-labelledby="tabLogin">
@@ -896,7 +952,8 @@
           </div>
           <div class="form-group">
             <label for="loginPassword">Password</label>
-            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Your password" />
+            <input type="password" id="loginPassword" required autocomplete="current-password"
+              placeholder="Your password" />
           </div>
           <div class="auth-error" id="loginError" role="alert" style="display:none;"></div>
           <button type="submit" class="btn-primary auth-submit-btn" id="btnLogin">Sign In &rarr;</button>
@@ -913,35 +970,40 @@
           </div>
           <div class="form-group">
             <label for="signupPassword">Password (min. 6 characters)</label>
-            <input type="password" id="signupPassword" required minlength="6" autocomplete="new-password" placeholder="Create a password" />
+            <input type="password" id="signupPassword" required minlength="6" autocomplete="new-password"
+              placeholder="Create a password" />
           </div>
           <div class="auth-error" id="signupError" role="alert" style="display:none;"></div>
           <button type="submit" class="btn-primary auth-submit-btn" id="btnSignup">Create Account &rarr;</button>
         </form>
 
-        <p class="auth-gate-privacy">Your account is authenticated and stored in Neon PostgreSQL. Never share your password with anyone.</p>
+        <p class="auth-gate-privacy">Your account is authenticated and stored in Neon PostgreSQL. Never share your
+          password with anyone.</p>
       </div>
     </section>
   </main>
 
   <!-- AI Counsellor Chat Widget -->
-  <button id="btnToggleChat" type="button" style="position:fixed; bottom:24px; right:24px; z-index:9999; background:#0f172a; color:#fff; border:none; border-radius:999px; padding:0.85rem 1.25rem; font-weight:700; cursor:pointer; box-shadow:0 10px 25px rgba(15,23,42,0.25);">AI Counsellor</button>
-  <div id="aiChatBox" hidden style="position:fixed; bottom:84px; right:24px; width:360px; max-width:92vw; height:460px; z-index:9999; background:#fff; border:1px solid #cbd5e1; border-radius:16px; box-shadow:0 20px 40px rgba(15,23,42,0.2); display:none; flex-direction:column; overflow:hidden;">
-    <div style="background:#0f172a; color:#fff; padding:0.85rem 1rem; font-weight:700; display:flex; justify-content:space-between; align-items:center;">
+  <button id="btnToggleChat" type="button" class="ai-chat-fab">AI Counsellor</button>
+  <div id="aiChatBox" hidden class="ai-chat-box" style="display:none;">
+    <div class="ai-chat-header">
       <span>AI Counselling Assistant</span>
-      <button id="btnCloseChat" type="button" style="background:none; border:none; color:#fff; font-size:1.1rem; cursor:pointer;">&times;</button>
+      <button id="btnCloseChat" type="button" class="ai-chat-close">&times;</button>
     </div>
-    <div id="aiChatMessages" style="flex:1; padding:0.9rem; overflow-y:auto; font-size:0.88rem; display:flex; flex-direction:column; gap:0.6rem; background:#f8fafc;">
-      <div style="background:#e2e8f0; padding:0.65rem 0.85rem; border-radius:10px; align-self:flex-start; max-width:85%;">Hi! Tell me your exam, percentile/rank, category, state, and budget — I'll fill your profile and guide you.</div>
+    <div id="aiChatMessages" class="ai-chat-messages">
+      <div class="ai-chat-welcome">Hi! Tell me your exam, percentile/rank, category, state, and budget — I'll fill your
+        profile and guide you.</div>
     </div>
-    <form id="aiChatForm" style="display:flex; gap:0.4rem; padding:0.75rem; border-top:1px solid #e2e8f0; background:#fff;">
-      <button id="btnVoiceInput" type="button" title="Speak" style="background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; border-radius:8px; padding:0.5rem 0.65rem; cursor:pointer;">Mic</button>
-      <input id="aiChatInput" type="text" placeholder="Type or speak in Hindi/English..." style="flex:1; padding:0.55rem 0.75rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.88rem;" required />
-      <button type="submit" style="background:#2563eb; color:#fff; border:none; border-radius:8px; padding:0.55rem 0.85rem; font-weight:600; cursor:pointer;">Send</button>
+    <form id="aiChatForm" class="ai-chat-form">
+      <button id="btnVoiceInput" type="button" title="Speak" class="ai-chat-mic">Mic</button>
+      <input id="aiChatInput" type="text" placeholder="Type or speak in Hindi/English..." class="ai-chat-input"
+        required />
+      <button type="submit" class="ai-chat-send">Send</button>
     </form>
   </div>
 
   <script src="supabase-client.js"></script>
   <script src="app.js?v=20261103b"></script>
 </body>
+
 </html>
