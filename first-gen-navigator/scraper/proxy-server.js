@@ -1457,6 +1457,24 @@ app.post('/api/profile', (req, res) => {
   res.json(student);
 });
 
+function parseCsvLine(line) {
+  const result = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') inQuotes = !inQuotes;
+    else if (c === ',' && !inQuotes) {
+      result.push(cur.trim());
+      cur = '';
+    } else {
+      cur += c;
+    }
+  }
+  result.push(cur.trim());
+  return result;
+}
+
 function predictCollegesInNodeFallback(student) {
   const pct = Number(student?.jeePercentile ?? 85.0);
   const cat = String(student?.category || 'GEN').toUpperCase();
@@ -1508,12 +1526,11 @@ function predictCollegesInNodeFallback(student) {
     let idx = 1;
     for (const line of lines) {
       if (!line) continue;
-      const cols = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
+      const cols = parseCsvLine(line);
       if (cols.length < 7) continue;
-      const clean = s => String(s || '').replace(/^"|"$/g, '').trim();
-      const institute = clean(cols[0]), program = clean(cols[1]), quota = clean(cols[2]);
-      const rowSeat = clean(cols[3]), gender = clean(cols[4]);
-      const closingRank = parseInt(clean(cols[6]), 10);
+      const institute = cols[0], program = cols[1], quota = cols[2];
+      const rowSeat = cols[3], gender = cols[4];
+      const closingRank = parseInt(cols[6], 10);
       if (!closingRank || gender !== 'Gender-Neutral' || rowSeat !== seatType) continue;
       const isIit = institute.startsWith('Indian Institute of Technology');
       if (entranceExam === 'JEE_ADVANCED' ? !isIit : (isIit && pct < 95)) continue;

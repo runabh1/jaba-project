@@ -2410,9 +2410,33 @@ async function calculateAffordability() {
   if (!collegeId) return;
 
   try {
-    const res = await apiFetch(`${API_BASE}/api/affordability?collegeId=${encodeURIComponent(collegeId)}&scholarship=${encodeURIComponent(customScholarship)}`);
-    if (!res.ok) return;
-    const data = await res.json();
+    let data = null;
+    const allColleges = [
+      ...(state.collegeData?.tiers?.REALISTIC || []),
+      ...(state.collegeData?.tiers?.SAFE || []),
+      ...(state.collegeData?.tiers?.DREAM || [])
+    ];
+    const localCol = allColleges.find(c => c.id === collegeId);
+    if (localCol) {
+      const annualTuition = Number(localCol.annualTuition ?? localCol.affordability?.annualTuition ?? 125000);
+      const annualHostel = Number(localCol.annualHostel ?? localCol.affordability?.annualHostel ?? 65000);
+      const autoSch = Number(localCol.affordability?.applicableScholarship ?? 0);
+      const applicableScholarship = Math.max(Number(customScholarship || 0), autoSch);
+      const estimatedNetCost = Math.max(0, annualTuition + annualHostel - applicableScholarship);
+      const studentAnnualBudget = Number(state.student?.annualBudget || 200000);
+      const affordabilityTier = estimatedNetCost <= studentAnnualBudget * 0.6
+        ? 'Highly Affordable'
+        : estimatedNetCost <= studentAnnualBudget * 0.9
+          ? 'Affordable'
+          : estimatedNetCost <= studentAnnualBudget * 1.2
+            ? 'Stretch'
+            : 'Not Affordable';
+      data = { annualTuition, annualHostel, applicableScholarship, estimatedNetCost, studentAnnualBudget, affordabilityTier };
+    } else {
+      const res = await apiFetch(`${API_BASE}/api/affordability?collegeId=${encodeURIComponent(collegeId)}&scholarship=${encodeURIComponent(customScholarship)}`);
+      if (!res.ok) return;
+      data = await res.json();
+    }
 
     document.getElementById('calcTuition').textContent = formatINR(data.annualTuition);
     document.getElementById('calcHostel').textContent = formatINR(data.annualHostel);
