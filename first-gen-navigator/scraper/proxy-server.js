@@ -1544,7 +1544,16 @@ function predictCollegesWithJava(student) {
   const state = String(student?.state || 'Delhi');
   const budget = String(Number(student?.annualBudget || 200000));
   const entranceExam = String(student?.entranceExam || 'JEE_MAIN');
-  const examScore = String(Number(student?.neetRank || student?.examScore || 0));
+  let examScoreNum = Number(student?.neetRank || student?.examScore || 0);
+  if (entranceExam === 'NEET_UG' && !student?.neetRank && examScoreNum > 0 && examScoreNum <= 720) {
+    if (examScoreNum >= 700) examScoreNum = 250;
+    else if (examScoreNum >= 650) examScoreNum = 5000;
+    else if (examScoreNum >= 600) examScoreNum = 25000;
+    else if (examScoreNum >= 550) examScoreNum = 65000;
+    else if (examScoreNum >= 500) examScoreNum = 120000;
+    else examScoreNum = 250000;
+  }
+  const examScore = String(examScoreNum);
 
   const rootDir = path.join(ROOT, '..');
   const javaDir = path.join(rootDir, 'java-predictor');
